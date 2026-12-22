@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>四邊形家族大解密｜國小四年級幾何繪本互動學堂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Noto+Sans+TC:wght@400;500;700&family=Nunito+Sans:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy warm earth & picture-book paper) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fae2e1;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-5: #6c5b7b;
+      --data-context: #b5b0a3;
+
+      /* Semantic */
+      --positive: #2e6b45;
+      --warning: #a15c1b;
+      --focus: #366948;
+      --ruler-tint: rgb(242 212 167 / 0.28);
+
+      /* Fonts */
+      --font-headline: 'Zen Maru Gothic', 'Noto Sans TC', 'Literata', serif;
+      --font-body: 'Zen Maru Gothic', 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
+      --border-soft: 1px solid rgb(203 197 184 / 0.75);
+      --focus-glow: 0 0 0 3px rgb(54 105 72 / 0.28);
+
+      /* Type scale */
+      --font-scale: 1;
+      --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* High contrast UDL theme using pure token overrides */
+    html.is-high-contrast {
+      --background: #ffffff;
+      --surface-container-low: #f4f1ea;
+      --surface-container: #e6e0d4;
+      --surface-container-high: #d4cbb8;
+      --on-surface: #111412;
+      --on-surface-variant: #252b26;
+      --outline: #1c221d;
+      --outline-variant: #595e58;
+      --primary: #1a4d2e;
+      --primary-container: #cde8d6;
+      --on-primary-container: #0e331c;
+      --tertiary: #6b3b0e;
+      --tertiary-container: #f5cf93;
+      --on-tertiary-container: #3d1f02;
+      --error: #9c1a18;
+      --border-soft: 2px solid #2a302b;
+    }
+
+    html.font-large { --font-scale: 1.14; }
+    html.font-xlarge { --font-scale: 1.28; }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: calc(var(--body-size) * var(--font-scale));
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout wrappers */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Top utility & export bar */
+    .utility-bar {
+      background: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .utility-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .utility-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .udl-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+      margin-inline-end: var(--space-xs);
+    }
+
+    /* Buttons & pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-high); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-sm { min-height: 38px; padding: var(--space-xs) var(--space-sm); font-size: 0.875rem; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-tertiary:hover { background: var(--surface-container-high); }
+    .btn-outline {
+      background: var(--background);
+      border: 1.5px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    /* Save badge */
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Hero storybook header */
+    .hero-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      margin-top: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--on-tertiary-container);
+      background: var(--tertiary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 58ch;
+    }
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .difficulty-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .hero-illustration {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hero-illustration figcaption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* Almanac Cycle Strip (Canopy Signature) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .season-cell.is-done { background: var(--primary); color: var(--on-primary); }
+
+    /* Sticky Chapter Anchor Nav */
+    .anchor-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgb(250 246 239 / 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: var(--border-soft);
+      padding: var(--space-xs) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    html.is-high-contrast .anchor-nav { background: var(--background); }
+    .anchor-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .anchor-link {
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .anchor-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Section framing */
+    .story-section {
+      margin-top: var(--space-2xl);
+      scroll-margin-top: 76px;
+    }
+    .section-head {
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .section-desc {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Auto-expanding inputs & textareas */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .auto-input, .text-input {
+      width: 100%;
+      background: var(--background);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      line-height: 1.6;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .auto-input {
+      min-height: 54px;
+      resize: none;
+      overflow: hidden;
+    }
+    .auto-input:focus, .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: var(--focus-glow);
+      outline: none;
+    }
+
+    /* Interactive Anatomy SVG */
+    .anatomy-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .anatomy-svg-box {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      padding: var(--space-md);
+    }
+    .anatomy-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .anatomy-info {
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-md);
+    }
+
+    /* Dynamic Geometry Lab (Coupler Strips + Coordinate Plane) */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-stage {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      padding: var(--space-sm);
+      position: relative;
+      touch-action: none;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .vertex-handle {
+      cursor: grab;
+      transition: r var(--dur-micro) var(--ease-out);
+    }
+    .vertex-handle:active { cursor: grabbing; }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+    }
+    .metric-tile .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-tile .val {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .command-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-md);
+    }
+    .command-row .field-group { flex: 1 1 240px; margin-top: 0; }
+
+    /* POE 3-step cards */
+    .poe-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Multi-representation 4-panel sync */
+    .rep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .prop-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .prop-table th, .prop-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--border-soft);
+      text-align: left;
+    }
+    .prop-table th {
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+    .prop-table tr.is-highlighted {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Card matching game */
+    .match-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .match-card {
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .match-card:hover { border-color: var(--primary); }
+    .match-card.is-selected {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .match-card.is-matched {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Venn Diagram True Structure Diagram */
+    .venn-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .venn-chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      margin-bottom: var(--space-md);
+    }
+    .venn-chip {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+      border: 1.5px solid var(--tertiary);
+      cursor: grab;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .venn-chip.is-picked {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .venn-zone-box {
+      background: var(--background);
+      border: 1.5px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .venn-zone-box.is-target { background: var(--primary-container); border-style: solid; border-color: var(--primary); }
+    .venn-zone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .placed-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Two-tier diagnostics & Error Analysis */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      background: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 46px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover { border-color: var(--primary); }
+    .option-btn.is-chosen {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border-left: 5px solid var(--primary);
+    }
+    .feedback-box.is-warn {
+      background: var(--error-container);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Idea Box */
+    .idea-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin: var(--space-sm) 0;
+    }
+    .idea-pill {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .idea-pill:hover {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Certificate */
+    .certificate-frame {
+      background: var(--background);
+      border: 6px double var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      margin-top: var(--space-lg);
+    }
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .cert-badge {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Reading Ruler (UDL) */
+    .reading-ruler {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--ruler-tint);
+      border-top: 2px solid var(--tertiary);
+      border-bottom: 2px solid var(--tertiary);
+      pointer-events: none;
+      z-index: 90;
+      display: none;
+      transform: translateY(-50%);
+    }
+    .reading-ruler.is-on { display: block; }
+
+    /* Timer pill */
+    .timer-display {
+      font-family: var(--font-label);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Utility visibility */
+    .is-hidden { display: none !important; }
+    .muted { color: var(--on-surface-variant); font-size: 0.95rem; }
+
+    /* Print / PDF Styles */
+    @media print {
+      .utility-bar, .anchor-nav, .reading-ruler, .no-print { display: none !important; }
+      body { background: #ffffff; color: #000000; font-size: 11pt; }
+      .page-shell { max-width: 100%; padding: 0; }
+      .card, .hero-card, .certificate-frame { box-shadow: none; border: 1px solid #999999; break-inside: avoid; }
+      .auto-input, .text-input { border: 1px solid #666666; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .hero-card, .anatomy-wrap, .lab-grid, .poe-steps, .rep-grid, .venn-layout, .card-grid-2, .match-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-sm) var(--space-md) var(--space-2xl); }
+      .hero-card { padding: var(--space-lg); }
+      .anchor-nav { padding: var(--space-xs) var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-ruler" class="reading-ruler" aria-hidden="true"></div>
+
+  <!-- UDL Toolbox & Export Controls -->
+  <div class="utility-bar no-print" role="region" aria-label="學習輔助工具箱與匯出列">
+    <div class="utility-inner">
+      <div class="utility-group">
+        <span class="udl-label">UDL 工具箱</span>
+        <button type="button" class="btn btn-sm is-active" id="btn-font-md" onclick="setFontScale('md')">標準字</button>
+        <button type="button" class="btn btn-sm" id="btn-font-lg" onclick="setFontScale('lg')">放大</button>
+        <button type="button" class="btn btn-sm" id="btn-font-xl" onclick="setFontScale('xl')">特大</button>
+        <button type="button" class="btn btn-sm" id="btn-contrast" onclick="toggleContrast()">高對比</button>
+        <button type="button" class="btn btn-sm" id="btn-ruler" onclick="toggleRuler()">閱讀引導尺</button>
+      </div>
+
+      <div class="utility-group">
+        <span class="udl-label">專心計時</span>
+        <span class="timer-display" id="timer-display">25:00</span>
+        <button type="button" class="btn btn-sm" id="btn-timer-toggle" onclick="toggleTimer()">開始</button>
+        <button type="button" class="btn btn-sm" onclick="setTimerMode(25)">專心 25分</button>
+        <button type="button" class="btn btn-sm" onclick="setTimerMode(5)">休息 5分</button>
+      </div>
+
+      <div class="utility-group">
+        <span class="save-pill" id="save-status">已準備就緒</span>
+        <button type="button" class="btn btn-sm btn-primary" onclick="exportPDF()">下載 PDF</button>
+        <button type="button" class="btn btn-sm btn-tertiary" onclick="exportHTML()">下載 HTML</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="exportSummaryPNG()">下載 PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Chapter Anchor Navigation -->
+  <nav class="anchor-nav no-print" aria-label="章節快速導覽">
+    <div class="anchor-nav-inner">
+      <a class="anchor-link" href="#sec-goals">學習目標</a>
+      <a class="anchor-link" href="#sec-prior">先備知識</a>
+      <a class="anchor-link" href="#sec-lab">動態操作與座標幾何</a>
+      <a class="anchor-link" href="#sec-poe">POE 預測觀察</a>
+      <a class="anchor-link" href="#sec-multi">多重表徵與配對</a>
+      <a class="anchor-link" href="#sec-venn">家族關係組織圖</a>
+      <a class="anchor-link" href="#sec-diag">迷思診斷與錯題</a>
+      <a class="anchor-link" href="#sec-idea">Idea Box 靈感盒</a>
+      <a class="anchor-link" href="#sec-quiz">精熟測驗與證書</a>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <!-- Hero Section -->
+    <header class="hero-card">
+      <div>
+        <span class="kicker">國小四年級數學｜Van Hiele 幾何探索繪本</span>
+        <h1>四邊形家族大解密</h1>
+        <p class="hero-lede">
+          歡迎來到幾何繪本小鎮！五位四邊形家族成員——梯形、平行四邊形、長方形、菱形與正方形，各有獨特的邊角個性。今天我們要用扣條動手拉拉看、旋轉觀察，並畫出屬於你的家族關係地圖！
+        </p>
+        <div class="hero-meta-strip">
+          <div>
+            <span class="udl-label">探索難度切換</span>
+            <div class="difficulty-switcher" role="group" aria-label="難度選擇">
+              <button type="button" class="btn btn-sm is-active" id="diff-basic" onclick="setDifficulty('basic')">基礎｜視覺辨識</button>
+              <button type="button" class="btn btn-sm" id="diff-adv" onclick="setDifficulty('adv')">進階｜性質分析</button>
+              <button type="button" class="btn btn-sm" id="diff-chal" onclick="setDifficulty('chal')">挑戰｜包含說理</button>
+            </div>
+          </div>
+        </div>
+        <p class="muted" id="difficulty-banner" style="margin-top: var(--space-sm);">
+          目前模式：<strong>基礎（Van Hiele 第 0 層）</strong>——先從邊長顏色、直角記號與外觀特徵辨認四邊形。
+        </p>
+      </div>
+
+      <figure class="hero-illustration">
+        <!-- Pure SVG Storybook Line Art -->
+        <svg viewBox="0 0 360 250" width="100%" aria-hidden="true">
+          <rect x="12" y="12" width="336" height="226" rx="18" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 5" />
+          <!-- Trapezoid roof house -->
+          <polygon points="60,90 130,90 155,145 35,145" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Parallel arrows on trapezoid -->
+          <path d="M90,85 L97,90 L90,95" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+          <path d="M90,140 L97,145 L90,150" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+          <!-- Square character -->
+          <rect x="180" y="55" width="70" height="70" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" />
+          <polyline points="180,68 193,68 193,55" fill="none" stroke="var(--primary)" stroke-width="2" />
+          <polyline points="237,55 237,68 250,68" fill="none" stroke="var(--primary)" stroke-width="2" />
+          <circle cx="204" cy="86" r="3" fill="var(--on-surface)" />
+          <circle cx="226" cy="86" r="3" fill="var(--on-surface)" />
+          <path d="M206,100 Q215,108 224,100" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+          <!-- Diamond / Rotated Square -->
+          <polygon points="295,120 330,155 295,190 260,155" fill="var(--surface-container-high)" stroke="var(--data-3)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Parallelogram -->
+          <polygon points="65,175 165,175 145,215 45,215" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Magnifying Glass Line Art -->
+          <circle cx="215" cy="180" r="24" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <line x1="232" y1="197" x2="252" y2="217" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round" />
+          <text x="196" y="185" font-size="13" font-weight="700" fill="var(--primary)">90°</text>
+        </svg>
+        <figcaption>幾何小鎮的四邊形好朋友：每個人都有 4 條邊與 4 個角，但脾氣各不相同！</figcaption>
+      </figure>
+    </header>
+
+    <!-- Canopy Progress / Stage Strip -->
+    <div class="season-strip" aria-label="學習進度追蹤列">
+      <span class="season-title">探索旅程節點（點擊可跳轉，完成作答自動點亮）</span>
+      <div class="season-cells" id="progress-strip">
+        <a class="season-cell" data-step="goals" href="#sec-goals">1. 目標</a>
+        <a class="season-cell" data-step="prior" href="#sec-prior">2. 先備</a>
+        <a class="season-cell" data-step="lab" href="#sec-lab">3. 扣條</a>
+        <a class="season-cell" data-step="poe" href="#sec-poe">4. POE</a>
+        <a class="season-cell" data-step="multi" href="#sec-multi">5. 表徵</a>
+        <a class="season-cell" data-step="venn" href="#sec-venn">6. 組織圖</a>
+        <a class="season-cell" data-step="diag" href="#sec-diag">7. 診斷</a>
+        <a class="season-cell" data-step="idea" href="#sec-idea">8. 靈感</a>
+        <a class="season-cell" data-step="quiz" href="#sec-quiz">9. 證書</a>
+      </div>
+    </div>
+
+    <!-- Section 1: 學習目標 -->
+    <section id="sec-goals" class="story-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">第 1 站｜今天我要學會</span>
+          <h2>我的四邊形探索任務</h2>
+          <p class="section-desc">開始冒險前，先讀一讀今天要達成的四個能力目標，完成一項就為自己點亮確認吧！</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card is-leaf-highlight">
+          <h3>目標一：構成要素小偵探</h3>
+          <p>我能指出四邊形是由 <strong>4 條邊、4 個頂點、4 個角</strong> 圍成的封閉平面圖形，並分辨「對邊」與「鄰邊」、「對角」與「鄰角」。</p>
+          <button type="button" class="btn btn-sm btn-outline" id="goal-btn-0" onclick="toggleGoal(0)">標記為已掌握</button>
+        </article>
+        <article class="card">
+          <h3>目標二：二分法分類師</h3>
+          <p>我能選用一項明確的邊或角性質（例如：有沒有直角、有幾組對邊平行）把四邊形分成兩類，並說出分類的理由。</p>
+          <button type="button" class="btn btn-sm btn-outline" id="goal-btn-1" onclick="toggleGoal(1)">標記為已掌握</button>
+        </article>
+        <article class="card">
+          <h3>目標三：家族定義建築師</h3>
+          <p>我能說出梯形、平行四邊形、長方形、菱形與正方形的關鍵定義，知道只要抓住最少條件就能認出它們。</p>
+          <button type="button" class="btn btn-sm btn-outline" id="goal-btn-2" onclick="toggleGoal(2)">標記為已掌握</button>
+        </article>
+        <article class="card">
+          <h3>目標四：幾何語言說理家</h3>
+          <p>我能使用「平行、垂直、等長、直角」等數學詞語說理，並解釋為什麼正方形同時具備長方形和菱形的資格。</p>
+          <button type="button" class="btn btn-sm btn-outline" id="goal-btn-3" onclick="toggleGoal(3)">標記為已掌握</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: 先備知識與構成要素解剖 -->
+    <section id="sec-prior" class="story-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">第 2 站｜開始前先想想</span>
+          <h2>暖身二分法與四邊形構成要素</h2>
+          <p class="section-desc">在教案裡，我們先從生活裡的「二分法」開始！同一群圖形，選擇不同的標準，分出來的結果就會不一樣。</p>
+        </div>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="card">
+          <h3>暖身動動腦：什麼才是「四邊形」？</h3>
+          <p>如果把「三角形、圓形、扇形、正方形、梯形」混在一起，老師把它們分成「四邊形」與「非四邊形」兩堆：</p>
+          <svg viewBox="0 0 420 120" width="100%" aria-hidden="true" style="margin: var(--space-sm) 0;">
+            <polygon points="35,95 75,25 115,95" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="165" cy="60" r="32" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+            <path d="M225,90 L225,28 A62,62 0 0,1 280,75 Z" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+            <rect x="305" y="30" width="60" height="60" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+            <text x="58" y="114" font-size="11" fill="var(--on-surface-variant)">三角形</text>
+            <text x="150" y="114" font-size="11" fill="var(--on-surface-variant)">圓形</text>
+            <text x="235" y="114" font-size="11" fill="var(--on-surface-variant)">扇形</text>
+            <text x="315" y="114" font-size="11" font-weight="700" fill="var(--primary)">四邊形</text>
+          </svg>
+          <div class="field-group">
+            <label class="field-label" for="prior-q1">想一想：如果只說「有 4 條邊」，那沒有圍起來的線段算四邊形嗎？還要加上什麼條件呢？</label>
+            <textarea id="prior-q1" class="auto-input" placeholder="寫下你的想法（提示：封閉、頂點、角）..." oninput="autoGrow(this); handleInputSave('priorQ1', this.value)"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="prior-q2">想一想：所有四邊形都有 4 個頂點，那「用頂點數」可以把不同四邊形分成兩類嗎？為什麼？</label>
+            <textarea id="prior-q2" class="auto-input" placeholder="試著用數學理由回答看看..." oninput="autoGrow(this); handleInputSave('priorQ2', this.value)"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>四邊形解剖放大鏡</h3>
+          <p class="muted">點擊下方按鈕，看看圖形中對應的位置亮在哪裡！</p>
+          <div class="anatomy-btns">
+            <button type="button" class="btn btn-sm is-active" id="anat-btn-side" onclick="highlightAnatomy('side')">4 條邊</button>
+            <button type="button" class="btn btn-sm" id="anat-btn-vertex" onclick="highlightAnatomy('vertex')">4 個頂點</button>
+            <button type="button" class="btn btn-sm" id="anat-btn-angle" onclick="highlightAnatomy('angle')">4 個角</button>
+            <button type="button" class="btn btn-sm" id="anat-btn-opp" onclick="highlightAnatomy('opp')">對邊與對角</button>
+            <button type="button" class="btn btn-sm" id="anat-btn-adj" onclick="highlightAnatomy('adj')">鄰邊與鄰角</button>
+          </div>
+          <div class="anatomy-wrap">
+            <div class="anatomy-svg-box">
+              <svg id="anatomy-svg" viewBox="0 0 260 200" width="100%" aria-label="四邊形構成要素解剖圖">
+                <polygon id="anat-poly" points="50,45 195,35 220,155 40,165" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <!-- Sides -->
+                <line id="anat-s1" x1="50" y1="45" x2="195" y2="35" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+                <line id="anat-s2" x1="195" y1="35" x2="220" y2="155" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+                <line id="anat-s3" x1="220" y1="155" x2="40" y2="165" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+                <line id="anat-s4" x1="40" y1="165" x2="50" y2="45" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+                <!-- Angle arcs -->
+                <path id="anat-a1" d="M 70,43 A 20,20 0 0,1 48,65" fill="none" stroke="var(--tertiary)" stroke-width="3" opacity="0" />
+                <path id="anat-a2" d="M 175,36 A 20,20 0 0,0 199,55" fill="none" stroke="var(--tertiary)" stroke-width="3" opacity="0" />
+                <path id="anat-a3" d="M 200,156 A 20,20 0 0,1 216,135" fill="none" stroke="var(--tertiary)" stroke-width="3" opacity="0" />
+                <path id="anat-a4" d="M 60,164 A 20,20 0 0,0 42,145" fill="none" stroke="var(--tertiary)" stroke-width="3" opacity="0" />
+                <!-- Vertices -->
+                <circle id="anat-v1" cx="50" cy="45" r="7" fill="var(--on-surface)" />
+                <circle id="anat-v2" cx="195" cy="35" r="7" fill="var(--on-surface)" />
+                <circle id="anat-v3" cx="220" cy="155" r="7" fill="var(--on-surface)" />
+                <circle id="anat-v4" cx="40" cy="165" r="7" fill="var(--on-surface)" />
+                <text x="34" y="34" font-size="13" font-weight="700" fill="var(--on-surface)">A</text>
+                <text x="204" y="32" font-size="13" font-weight="700" fill="var(--on-surface)">B</text>
+                <text x="228" y="168" font-size="13" font-weight="700" fill="var(--on-surface)">C</text>
+                <text x="22" y="176" font-size="13" font-weight="700" fill="var(--on-surface)">D</text>
+              </svg>
+            </div>
+            <div class="anatomy-info" id="anatomy-explain">
+              <strong>4 條邊（AB, BC, CD, DA）：</strong><br>
+              四邊形由 4 條直線段頭尾相接圍成。我們可以用「同色線條」或「相同刻痕」來標記一樣長的邊！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 動態幾何與扣條操作模組 -->
+    <section id="sec-lab" class="story-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">第 3 站｜動手玩幾何</span>
+          <h2>數位扣條工廠與座標幾何實驗室</h2>
+          <p class="section-desc">試著直接拖動四邊形的頂點 A、B、C、D，或切換到座標幾何模式輸入指令與旋轉滑桿，即時觀察邊長、直角與平行線的變化！</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="lab-tabs" role="tablist" aria-label="幾何操作模式切換">
+          <button type="button" class="btn is-active" id="tab-strip-btn" role="tab" aria-selected="true" onclick="switchLabMode('strip')">模式 A：扣條組裝與頂點拖曳</button>
+          <button type="button" class="btn" id="tab-coord-btn" role="tab" aria-selected="false" onclick="switchLabMode('coord')">模式 B：互動座標平面與旋轉指令區</button>
+        </div>
+
+        <!-- Mode A: Coupler Strips -->
+        <div id="lab-panel-strip" class="lab-grid">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-sm);">
+              <button type="button" class="btn btn-sm btn-tertiary" onclick="loadStripPreset('square')">正方形扣條</button>
+              <button type="button" class="btn btn-sm btn-tertiary" onclick="loadStripPreset('rectangle')">長方形扣條</button>
+              <button type="button" class="btn btn-sm btn-tertiary" onclick="loadStripPreset('rhombus')">菱形扣條</button>
+              <button type="button" class="btn btn-sm btn-tertiary" onclick="loadStripPreset('parallelogram')">平行四邊形</button>
+              <button type="button" class="btn btn-sm btn-tertiary" onclick="loadStripPreset('trapezoid')">梯形扣條</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="loadStripPreset('general')">任意四邊形</button>
+            </div>
+            <div class="svg-stage">
+              <svg id="strip-svg" viewBox="0 0 480 340" aria-label="可拖曳頂點的四邊形扣條操作畫布">
+                <defs>
+                  <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <circle cx="10" cy="10" r="1.2" fill="var(--outline-variant)" />
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="480" height="340" fill="url(#dot-grid)" rx="12" />
+                <polygon id="strip-poly" points="140,80 340,80 340,260 140,260" fill="rgb(216 239 224 / 0.55)" stroke="none" />
+                <g id="strip-marks"></g>
+                <g id="strip-edges"></g>
+                <g id="strip-labels"></g>
+                <g id="strip-handles"></g>
+              </svg>
+            </div>
+            <p class="muted" style="margin-top:var(--space-xs);">小提示：拖動圓形頂點 A、B、C、D 就會吸附在網格點上！相同顏色的邊代表等長（附帶相同刻痕），直角角落會自動出現直角記號。</p>
+          </div>
+
+          <div>
+            <div class="card is-leaf-highlight" style="margin-bottom: var(--space-md);">
+              <span class="udl-label">即時圖形鑑定結果</span>
+              <h3 id="strip-shape-name" style="margin-top:var(--space-xs);">正方形</h3>
+              <p id="strip-shape-reason" style="margin:0;">4 條邊等長，且 4 個角都是直角（90°），同時也是長方形與菱形！</p>
+            </div>
+
+            <div class="readout-grid">
+              <div class="metric-tile">
+                <span class="label">邊長（單位）</span>
+                <span class="val" id="readout-sides">10, 10, 10, 10</span>
+              </div>
+              <div class="metric-tile">
+                <span class="label">四個內角</span>
+                <span class="val" id="readout-angles">90°, 90°, 90°, 90°</span>
+              </div>
+              <div class="metric-tile">
+                <span class="label">平行對邊組數</span>
+                <span class="val" id="readout-parallel">2 組對邊平行</span>
+              </div>
+              <div class="metric-tile">
+                <span class="label">直角個數</span>
+                <span class="val" id="readout-rights">4 個直角</span>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-top: var(--space-md);">
+              <label class="field-label" for="strip-tilt-slider">把對邊輕輕推斜（觀察長方形變身平行四邊形／正方形變身菱形）：<span id="strip-tilt-val">0</span>°</label>
+              <input type="range" id="strip-tilt-slider" min="-35" max="35" value="0" oninput="applyTiltFromSlider(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: Offline Coordinate Geometry Engine (GeoGebra-style fallback) -->
+        <div id="lab-panel-coord" class="lab-grid is-hidden">
+          <div>
+            <div class="svg-stage">
+              <svg id="coord-svg" viewBox="0 0 480 340" aria-label="互動座標幾何平面">
+                <g id="coord-grid"></g>
+                <polygon id="coord-poly" points="" fill="rgb(242 212 167 / 0.55)" stroke="var(--tertiary)" stroke-width="3" stroke-linejoin="round" />
+                <g id="coord-right-marks"></g>
+                <g id="coord-vertex-dots"></g>
+              </svg>
+            </div>
+            <p class="muted" style="margin-top:var(--space-xs);">內建離線 SVG 座標幾何引擎：支援頂點座標顯示、旋轉滑桿與作圖指令（無須外部網路即可流暢操作）。</p>
+          </div>
+
+          <div>
+            <div class="field-group" style="margin-top:0;">
+              <label class="field-label" for="coord-rot-slider">幾何圖形旋轉角度：<span id="coord-rot-val">0</span>°</label>
+              <input type="range" id="coord-rot-slider" min="0" max="90" value="0" oninput="setCoordRotation(this.value)">
+            </div>
+
+            <div class="command-row">
+              <div class="field-group">
+                <label class="field-label" for="coord-cmd-input">英文作圖指令列（例如 Square(4)、Rectangle(6,3)、Rhombus(4,60)、Trapezoid(3,6,4)）</label>
+                <input type="text" id="coord-cmd-input" class="text-input" value="Square(4)">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="runCoordCommand()">執行作圖</button>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-sm);">
+              <button type="button" class="btn btn-sm" data-cmd="Square(4)" onclick="runPresetCmd(this)">Square(4)</button>
+              <button type="button" class="btn btn-sm" data-cmd="Rectangle(6,3)" onclick="runPresetCmd(this)">Rectangle(6,3)</button>
+              <button type="button" class="btn btn-sm" data-cmd="Rhombus(4,60)" onclick="runPresetCmd(this)">Rhombus(4,60)</button>
+              <button type="button" class="btn btn-sm" data-cmd="Parallelogram(5,3,65)" onclick="runPresetCmd(this)">Parallelogram(5,3,65)</button>
+              <button type="button" class="btn btn-sm" data-cmd="Trapezoid(3,6,4)" onclick="runPresetCmd(this)">Trapezoid(3,6,4)</button>
+            </div>
+
+            <div class="feedback-box" id="coord-status" style="margin-top:var(--space-md);">
+              目前座標：<span id="coord-points-text">A(-2,2), B(2,2), C(2,-2), D(-2,-2)</span><br>
+              觀察發現：無論旋轉幾度，四個頂點之間的距離與角度都沒有改變！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: POE 預測—觀察—解釋 -->
+    <section id="sec-poe" class="story-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">第 4 站｜科學式探究 POE</span>
+          <h2>預測 — 觀察 — 解釋三部曲</h2>
+          <p class="section-desc">先大膽猜測，再親手轉動圖形觀察證據，最後寫下你的解釋！</p>
+        </div>
+        <div class="difficulty-switcher" role="group" aria-label="POE 情境切換">
+          <button type="button" class="btn btn-sm is-active" id="poe-tab-rot" onclick="switchPoeCase('rot')">情境一：正方形旋轉 45°</button>
+          <button type="button" class="btn btn-sm" id="poe-tab-slant" onclick="switchPoeCase('slant')">情境二：長方形扣條推斜</button>
+        </div>
+      </div>
+
+      <div class="poe-steps">
+        <!-- Predict -->
+        <article class="card">
+          <span class="step-badge">STEP 1｜P 預測 (Predict)</span>
+          <h3 id="poe-p-title">如果把正方形轉 45° 變成「尖尖朝上」，它還是正方形嗎？</h3>
+          <div class="option-list" id="poe-p-options">
+            <button type="button" class="option-btn" onclick="choosePoePredict('still')">還是正方形</button>
+            <button type="button" class="option-btn" onclick="choosePoePredict('changed')">不是了，變成菱形</button>
+            <button type="button" class="option-btn" onclick="choosePoePredict('unsure')">不確定，想檢查看看</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="poe-p-reason">我這樣預測的理由是：</label>
+            <textarea id="poe-p-reason" class="auto-input" placeholder="寫下你現在直覺的想法..." oninput="autoGrow(this); handleInputSave('poePredictReason', this.value)"></textarea>
+          </div>
+        </article>
+
+        <!-- Observe -->
+        <article class="card">
+          <span class="step-badge">STEP 2｜O 觀察 (Observe)</span>
+          <h3>拉動滑桿實際測試並勾選觀察工具</h3>
+          <div class="svg-stage" style="margin-bottom:var(--space-sm);">
+            <svg id="poe-svg" viewBox="0 0 260 200" width="100%" aria-label="POE 互動觀察圖">
+              <g id="poe-shape-group"></g>
+            </svg>
+          </div>
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="poe-slider"><span id="poe-slider-label">旋轉角度</span>：<span id="poe-slider-val">0</span>°</label>
+            <input type="range" id="poe-slider" min="0" max="45" value="0" oninput="updatePoeVisual(this.value)">
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-sm);">
+            <button type="button" class="btn btn-sm is-active" id="poe-mark-right" onclick="togglePoeMark('right')">顯示直角記號</button>
+            <button type="button" class="btn btn-sm is-active" id="poe-mark-tick" onclick="togglePoeMark('tick')">顯示等長刻痕</button>
+          </div>
+          <p class="muted" id="poe-obs-readout" style="margin-top:var(--space-sm);">目前直角數量：4 個｜4 條邊皆等長</p>
+        </article>
+
+        <!-- Explain -->
+        <article class="card is-leaf-highlight">
+          <span class="step-badge">STEP 3｜E 解釋 (Explain)</span>
+          <h3>整理證據，寫下你的結論</h3>
+          <div class="field-group">
+            <label class="field-label" for="poe-e-text">觀察後，我發現真正決定圖形身分的條件是：</label>
+            <textarea id="poe-e-text" class="auto-input" placeholder="比較「預測」與「觀察」，寫下你的發現..." oninput="autoGrow(this); handleInputSave('poeExplainText', this.value)"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:var(--space-md);" onclick="togglePoeHint()">看一看迷思破解提示卡</button>
+          <div id="poe-hint-box" class="feedback-box is-hidden">
+            <strong id="poe-hint-title">核心觀念：方向改變，性質不變！</strong>
+            <p id="poe-hint-body" style="margin:var(--space-xs) 0 0 0;">
+              正方形的定義是「4 個角都是直角，且 4 條邊等長」。旋轉 45 度只是轉動了擺放方向，它的直角和等長邊通通都在，所以它依然是貨真價實的正方形！
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: 多重表徵轉換與配對挑戰 -->
+    <section id="sec-multi" class="story-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">第 5 站｜四種語言看懂四邊形</span>
+          <h2>多重表徵同步與卡片配對挑戰</h2>
+          <p class="section-desc">點選任一位四邊形家族成員，圖形、生活文字、數學符號與教案「性質彙整表」會同步亮起！下方還有卡片配對挑戰等你破關。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-md);" role="group" aria-label="選擇四邊形家族成員">
+          <button type="button" class="btn is-active" id="rep-btn-trapezoid" onclick="selectShapeRep('trapezoid')">梯形</button>
+          <button type="button" class="btn" id="rep-btn-parallelogram" onclick="selectShapeRep('parallelogram')">平行四邊形</button>
+          <button type="button" class="btn" id="rep-btn-rectangle" onclick="selectShapeRep('rectangle')">長方形</button>
+          <button type="button" class="btn" id="rep-btn-rhombus" onclick="selectShapeRep('rhombus')">菱形</button>
+          <button type="button" class="btn" id="rep-btn-square" onclick="selectShapeRep('square')">正方形</button>
+        </div>
+
+        <div class="rep-grid">
+          <!-- Rep 1: SVG Visual -->
+          <div class="anatomy-svg-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="udl-label">表徵 1｜幾何圖形與標記</span>
+              <button type="button" class="btn btn-sm" onclick="toggleRepRotate()">旋轉 45° 檢驗</button>
+            </div>
+            <svg id="rep-svg" viewBox="0 0 300 200" width="100%" aria-label="選中四邊形的幾何示意圖"></svg>
+          </div>
+
+          <!-- Rep 2: Text Narrative + Rep 3: Math Symbol -->
+          <div class="card" style="background: var(--background); box-shadow: none; border: var(--border-soft);">
+            <span class="udl-label">表徵 2｜白話定義與最少判斷條件</span>
+            <h3 id="rep-title" style="margin-top:var(--space-xs);">梯形 (Trapezoid)</h3>
+            <p id="rep-text">只有一組對邊互相平行的四邊形。</p>
+            <hr style="border:0; border-top: var(--border-soft); margin: var(--space-sm) 0;">
+            <span class="udl-label">表徵 3｜數學符號關係式</span>
+            <p id="rep-formula" style="font-family: var(--font-label); font-weight:700; color: var(--primary); margin-top:var(--space-xs);">
+              AB // CD，且 AD 與 BC 不平行
+            </p>
+            <p class="muted" id="rep-min-cond">最少條件：確認「只有一組對邊平行」即可辨認！</p>
+          </div>
+        </div>
+
+        <!-- Rep 4: Lesson Plan Attachment 3 Summary Table -->
+        <div style="margin-top: var(--space-lg); overflow-x:auto;">
+          <span class="udl-label">表徵 4｜教案彙整單（性質檢核表）</span>
+          <table class="prop-table" aria-label="四邊形性質彙整表">
+            <thead>
+              <tr>
+                <th>檢核性質</th>
+                <th>梯形</th>
+                <th>平行四邊形</th>
+                <th>長方形</th>
+                <th>菱形</th>
+                <th>正方形</th>
+              </tr>
+            </thead>
+            <tbody id="rep-table-body">
+              <tr data-prop="rights4"><td>四個角都是直角</td><td>—</td><td>—</td><td>✓</td><td>—</td><td>✓</td></tr>
+              <tr data-prop="oneParallel"><td>只有一組對邊平行</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr data-prop="twoParallel"><td>兩組對邊互相平行</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr data-prop="fourEqual"><td>四條邊等長</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+              <tr data-prop="oppEqual"><td>兩組對邊等長</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr data-prop="adjEqual"><td>兩組鄰邊等長</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Matching Challenge -->
+      <div class="card" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <h3>三合一卡片配對挑戰：圖形 × 名稱 × 關鍵性質</h3>
+            <p class="muted" style="margin:0;">請依序點選「圖形卡」、「名稱卡」與「性質卡」各一張，把正確的三張湊成一組！</p>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); align-items:center;">
+            <span class="save-pill" id="match-score-pill">已完成 0 / 5 組</span>
+            <button type="button" class="btn btn-sm" onclick="resetMatchGame()">重新洗牌</button>
+          </div>
+        </div>
+
+        <div class="match-columns" id="match-board">
+          <div class="match-col" id="match-col-svg"></div>
+          <div class="match-col" id="match-col-name"></div>
+          <div class="match-col" id="match-col-prop"></div>
+        </div>
+        <div class="feedback-box is-hidden" id="match-feedback"></div>
+      </div>
+    </section>
+
+    <!-- Section 6: 家族關係組織圖 (True Structure Diagram: SVG Venn) -->
+    <section id="sec-venn" class="story-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">第 6 站｜Van Hiele 第 2 層：包含關係</span>
+          <h2>四邊形家族文氏圖 (True Structure Diagram)</h2>
+          <p class="section-desc">為什麼「正方形也是長方形，也是菱形」，但「梯形」自己住在一邊？把詞語卡放入對應的區域，或在區域筆記中寫下你的理由！</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="venn-chip-bank" aria-label="可拖曳或點選的詞語卡">
+          <span class="udl-label" style="align-self:center;">點選或拖曳詞語卡：</span>
+          <button type="button" class="venn-chip" draggable="true" data-chip="梯形" onclick="pickVennChip('梯形')">梯形</button>
+          <button type="button" class="venn-chip" draggable="true" data-chip="平行四邊形" onclick="pickVennChip('平行四邊形')">平行四邊形</button>
+          <button type="button" class="venn-chip" draggable="true" data-chip="長方形" onclick="pickVennChip('長方形')">長方形</button>
+          <button type="button" class="venn-chip" draggable="true" data-chip="菱形" onclick="pickVennChip('菱形')">菱形</button>
+          <button type="button" class="venn-chip" draggable="true" data-chip="正方形" onclick="pickVennChip('正方形')">正方形</button>
+          <button type="button" class="venn-chip" draggable="true" data-chip="只有一組對邊平行" onclick="pickVennChip('只有一組對邊平行')">只有一組對邊平行</button>
+        </div>
+
+        <div class="venn-layout">
+          <div class="svg-stage">
+            <!-- Pure SVG Venn Diagram -->
+            <svg id="venn-svg" viewBox="0 0 540 370" width="100%" aria-label="四邊形家族包含關係文氏圖">
+              <!-- Outer Universe: Quadrilaterals -->
+              <rect x="10" y="10" width="520" height="350" rx="22" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="26" y="36" font-size="15" font-weight="700" fill="var(--on-surface)">四邊形大家族（4 條邊、4 個頂點、4 個角）</text>
+
+              <!-- Isolated Set: Trapezoid -->
+              <ellipse id="svg-zone-trap" cx="105" cy="200" rx="76" ry="110" fill="var(--tertiary-container)" fill-opacity="0.55" stroke="var(--tertiary)" stroke-width="2.5" onclick="placeInVenn('trap')" style="cursor:pointer;" />
+              <text x="58" y="116" font-size="13" font-weight="700" fill="var(--on-tertiary-container)">區域 A（獨立圈）</text>
+              <text x="52" y="136" font-size="12" fill="var(--on-tertiary-container)">只有 1 組對邊平行</text>
+              <text id="venn-svg-text-trap" x="105" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">點此放置</text>
+
+              <!-- Large Set: Parallelogram -->
+              <ellipse id="svg-zone-para" cx="355" cy="200" rx="158" ry="132" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2.5" onclick="placeInVenn('para')" style="cursor:pointer;" />
+              <text x="305" y="92" font-size="13" font-weight="700" fill="var(--data-4)">區域 B（大圈外緣）：兩組對邊平行</text>
+              <text id="venn-svg-text-para" x="355" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">點此放置</text>
+
+              <!-- Overlapping Left Circle: Rectangle -->
+              <circle id="svg-zone-rect" cx="305" cy="215" r="78" fill="var(--primary-container)" fill-opacity="0.55" stroke="var(--primary)" stroke-width="2.5" onclick="placeInVenn('rect')" style="cursor:pointer;" />
+              <text x="242" y="175" font-size="12" font-weight="700" fill="var(--on-primary-container)">區域 C（左圈）</text>
+              <text x="242" y="193" font-size="11" fill="var(--on-primary-container)">4 個角都是直角</text>
+              <text id="venn-svg-text-rect" x="272" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">點此放置</text>
+
+              <!-- Overlapping Right Circle: Rhombus -->
+              <circle id="svg-zone-rhom" cx="405" cy="215" r="78" fill="var(--surface-container-high)" fill-opacity="0.55" stroke="var(--data-3)" stroke-width="2.5" onclick="placeInVenn('rhom')" style="cursor:pointer;" />
+              <text x="392" y="175" font-size="12" font-weight="700" fill="var(--data-3)">區域 D（右圈）</text>
+              <text x="392" y="193" font-size="11" fill="var(--data-3)">4 條邊等長</text>
+              <text id="venn-svg-text-rhom" x="438" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">點此放置</text>
+
+              <!-- Intersection Highlight Label -->
+              <rect x="331" y="205" width="48" height="40" rx="10" fill="var(--background)" fill-opacity="0.85" stroke="var(--primary)" stroke-width="2" onclick="placeInVenn('sq')" style="cursor:pointer;" />
+              <text x="355" y="221" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">交集區 E</text>
+              <text id="venn-svg-text-sq" x="355" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">點此</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="venn-zone-box" data-zone="trap" ondragover="allowDrop(event)" ondrop="dropToVenn(event,'trap')">
+              <div class="venn-zone-header">
+                <strong>區域 A：獨立圈（只有一組對邊平行）</strong>
+                <button type="button" class="btn btn-sm" onclick="placeInVenn('trap')">放入此區</button>
+              </div>
+              <div class="placed-chips" id="venn-chips-trap"></div>
+              <label class="field-label" for="venn-note-trap" style="font-size:0.85rem;">我的區域筆記（自動長高）：</label>
+              <textarea id="venn-note-trap" class="auto-input" placeholder="寫下為什麼這區跟平行四邊形分開..." oninput="autoGrow(this); handleInputSave('vennNoteTrap', this.value)"></textarea>
+            </div>
+
+            <div class="venn-zone-box" data-zone="para" ondragover="allowDrop(event)" ondrop="dropToVenn(event,'para')">
+              <div class="venn-zone-header">
+                <strong>區域 B：大圈（兩組對邊互相平行）</strong>
+                <button type="button" class="btn btn-sm" onclick="placeInVenn('para')">放入此區</button>
+              </div>
+              <div class="placed-chips" id="venn-chips-para"></div>
+              <label class="field-label" for="venn-note-para" style="font-size:0.85rem;">我的區域筆記：</label>
+              <textarea id="venn-note-para" class="auto-input" placeholder="寫下平行四邊形大家族有哪些成員..." oninput="autoGrow(this); handleInputSave('vennNotePara', this.value)"></textarea>
+            </div>
+
+            <div class="venn-zone-box" data-zone="rect" ondragover="allowDrop(event)" ondrop="dropToVenn(event,'rect')">
+              <div class="venn-zone-header">
+                <strong>區域 C：左內圈（4 個直角）</strong>
+                <button type="button" class="btn btn-sm" onclick="placeInVenn('rect')">放入此區</button>
+              </div>
+              <div class="placed-chips" id="venn-chips-rect"></div>
+            </div>
+
+            <div class="venn-zone-box" data-zone="rhom" ondragover="allowDrop(event)" ondrop="dropToVenn(event,'rhom')">
+              <div class="venn-zone-header">
+                <strong>區域 D：右內圈（4 條邊等長）</strong>
+                <button type="button" class="btn btn-sm" onclick="placeInVenn('rhom')">放入此區</button>
+              </div>
+              <div class="placed-chips" id="venn-chips-rhom"></div>
+            </div>
+
+            <div class="venn-zone-box" data-zone="sq" ondragover="allowDrop(event)" ondrop="dropToVenn(event,'sq')">
+              <div class="venn-zone-header">
+                <strong>區域 E：中間交集區（同時擁有直角與四邊等長）</strong>
+                <button type="button" class="btn btn-sm" onclick="placeInVenn('sq')">放入此區</button>
+              </div>
+              <div class="placed-chips" id="venn-chips-sq"></div>
+              <label class="field-label" for="venn-note-sq" style="font-size:0.85rem;">我的交集區發現：</label>
+              <textarea id="venn-note-sq" class="auto-input" placeholder="為什麼這個圖形住在中間的重疊區？" oninput="autoGrow(this); handleInputSave('vennNoteSq', this.value)"></textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="toggleVennAnswer()">對照參考解答</button>
+              <button type="button" class="btn btn-outline" onclick="clearVennChips()">清空詞語卡</button>
+            </div>
+            <div id="venn-answer-box" class="feedback-box is-hidden">
+              <strong>參考解答與家族秘密：</strong><br>
+              • <strong>區域 A</strong>：梯形（只有一組對邊平行），因此不會和「兩組對邊平行」重疊。<br>
+              • <strong>區域 B</strong>：平行四邊形（大圈包住長方形、菱形與正方形，因為它們都滿足「兩組對邊平行」）。<br>
+              • <strong>區域 C</strong>：長方形（4 個直角）。<strong>區域 D</strong>：菱形（4 條邊等長）。<br>
+              • <strong>區域 E（交集區）</strong>：正方形！它既是特別的長方形，也是特別的菱形。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: 迷思概念診斷（二階層）與錯誤分析 -->
+    <section id="sec-diag" class="story-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">第 7 站｜迷思偵查隊</span>
+          <h2>二階層觀念診斷與錯題急診室</h2>
+          <p class="section-desc">先選答案（第一層），再選理由（第二層），幫自己檢查有沒有掉進常見的幾何陷阱！接著當小老師幫「小迷糊」批改活動單。</p>
+        </div>
+      </div>
+
+      <div class="card-grid-2">
+        <!-- Two-Tier Question 1 -->
+        <article class="card">
+          <span class="step-badge">二階層診斷一｜方向迷思檢測</span>
+          <svg viewBox="0 0 200 130" width="180" aria-hidden="true" style="display:block; margin-bottom:var(--space-sm);">
+            <polygon points="100,15 145,60 100,105 55,60" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+            <polyline points="92,23 100,31 108,23" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <line x1="120" y1="35" x2="125" y2="40" stroke="var(--tertiary)" stroke-width="2.5" />
+            <line x1="120" y1="85" x2="125" y2="80" stroke="var(--tertiary)" stroke-width="2.5" />
+            <line x1="75" y1="40" x2="80" y2="35" stroke="var(--tertiary)" stroke-width="2.5" />
+            <line x1="75" y1="80" x2="80" y2="85" stroke="var(--tertiary)" stroke-width="2.5" />
+          </svg>
+          <p><strong>第一層（判斷）：</strong>如圖，四條邊一樣長、四個角都是直角的圖形，只是尖尖朝上斜著放，它是「正方形」嗎？</p>
+          <div class="option-list">
+            <button type="button" class="option-btn" id="t1-a-yes" onclick="selectTier(1,'a','yes')">是，它是正方形</button>
+            <button type="button" class="option-btn" id="t1-a-no" onclick="selectTier(1,'a','no')">不是，它是菱形</button>
+          </div>
+          <p style="margin-top:var(--space-md);"><strong>第二層（理由）：</strong>你為什麼這樣判斷？</p>
+          <div class="option-list">
+            <button type="button" class="option-btn" id="t1-b-visual" onclick="selectTier(1,'b','visual')">因為看起來尖尖的像鑽石，不像平平的正方形</button>
+            <button type="button" class="option-btn" id="t1-b-def" onclick="selectTier(1,'b','def')">因為它同時有 4 個直角且 4 邊等長，旋轉方向不會改變性質</button>
+            <button type="button" class="option-btn" id="t1-b-para" onclick="selectTier(1,'b','para')">因為它只有一組對邊平行</button>
+          </div>
+          <div id="t1-feedback" class="feedback-box is-hidden"></div>
+        </article>
+
+        <!-- Two-Tier Question 2 -->
+        <article class="card">
+          <span class="step-badge">二階層診斷二｜包含關係檢測</span>
+          <p><strong>第一層（判斷）：</strong>小華說：「所有的正方形，其實也都算是一種長方形，也算是一種菱形。」這句話正確嗎？</p>
+          <div class="option-list">
+            <button type="button" class="option-btn" id="t2-a-yes" onclick="selectTier(2,'a','yes')">正確，正方形同時屬於長方形和菱形</button>
+            <button type="button" class="option-btn" id="t2-a-no" onclick="selectTier(2,'a','no')">錯誤，名字不一樣就是完全不同的圖形</button>
+          </div>
+          <p style="margin-top:var(--space-md);"><strong>第二層（理由）：</strong>你的數學理由是？</p>
+          <div class="option-list">
+            <button type="button" class="option-btn" id="t2-b-strict" onclick="selectTier(2,'b','strict')">長方形必須兩邊長、兩邊短，正方形四邊一樣長所以不算長方形</button>
+            <button type="button" class="option-btn" id="t2-b-incl" onclick="selectTier(2,'b','incl')">長方形只要 4 個角都是直角就符合；菱形只要 4 條邊等長就符合，正方形兩者都做到了</button>
+            <button type="button" class="option-btn" id="t2-b-half" onclick="selectTier(2,'b','half')">長方形包含正方形，但菱形不包含正方形</button>
+          </div>
+          <div id="t2-feedback" class="feedback-box is-hidden"></div>
+        </article>
+      </div>
+
+      <!-- Error Analysis: 小迷糊的分類活動單 -->
+      <div class="card" style="margin-top: var(--space-lg);">
+        <h3>錯題急診室：批改「小迷糊的四邊形分類紀錄」</h3>
+        <p class="muted">下面這張表格裡藏了 <strong>3 個常見錯誤</strong>，請點擊每一列標記「正確」或「有錯」，並寫下原因與正確說法！</p>
+
+        <div style="display:flex; flex-direction:column; gap:var(--space-md); margin-top:var(--space-md);">
+          <!-- Error Row 1 -->
+          <div class="venn-zone-box">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <div>
+                <span class="udl-label">紀錄 A</span>
+                <p style="margin:0;"><strong>小迷糊寫道：</strong>「梯形有兩組對邊互相平行，就像樓梯的兩側一樣。」</p>
+              </div>
+              <div style="display:flex; gap:var(--space-xs);">
+                <button type="button" class="btn btn-sm" id="err-r1-ok" onclick="markErrorRow(1,'ok')">這句正確</button>
+                <button type="button" class="btn btn-sm" id="err-r1-bad" onclick="markErrorRow(1,'bad')">這句有錯</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="err-note-1">說明原因並訂正：</label>
+              <textarea id="err-note-1" class="auto-input" placeholder="如果這句有錯，該怎麼訂正？" oninput="autoGrow(this); handleInputSave('errNote1', this.value)"></textarea>
+            </div>
+          </div>
+
+          <!-- Error Row 2 -->
+          <div class="venn-zone-box">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <div>
+                <span class="udl-label">紀錄 B</span>
+                <p style="margin:0;"><strong>小迷糊寫道：</strong>「平行四邊形的兩組對邊不但互相平行，而且長度也相等。」</p>
+              </div>
+              <div style="display:flex; gap:var(--space-xs);">
+                <button type="button" class="btn btn-sm" id="err-r2-ok" onclick="markErrorRow(2,'ok')">這句正確</button>
+                <button type="button" class="btn btn-sm" id="err-r2-bad" onclick="markErrorRow(2,'bad')">這句有錯</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="err-note-2">你的檢查筆記：</label>
+              <textarea id="err-note-2" class="auto-input" placeholder="寫下為什麼對，或哪裡需要修改..." oninput="autoGrow(this); handleInputSave('errNote2', this.value)"></textarea>
+            </div>
+          </div>
+
+          <!-- Error Row 3 -->
+          <div class="venn-zone-box">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <div>
+                <span class="udl-label">紀錄 C</span>
+                <p style="margin:0;"><strong>小迷糊寫道：</strong>「菱形因為 4 條邊都一樣長，所以 4 個角也一定是直角。」</p>
+              </div>
+              <div style="display:flex; gap:var(--space-xs);">
+                <button type="button" class="btn btn-sm" id="err-r3-ok" onclick="markErrorRow(3,'ok')">這句正確</button>
+                <button type="button" class="btn btn-sm" id="err-r3-bad" onclick="markErrorRow(3,'bad')">這句有錯</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="err-note-3">說明原因並訂正：</label>
+              <textarea id="err-note-3" class="auto-input" placeholder="想想用扣條推斜正方形會發生什麼事？" oninput="autoGrow(this); handleInputSave('errNote3', this.value)"></textarea>
+            </div>
+          </div>
+
+          <!-- Error Row 4 -->
+          <div class="venn-zone-box">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <div>
+                <span class="udl-label">紀錄 D</span>
+                <p style="margin:0;"><strong>小迷糊寫道：</strong>「只要在圖形裡找到一個直角，它就一定是長方形。」</p>
+              </div>
+              <div style="display:flex; gap:var(--space-xs);">
+                <button type="button" class="btn btn-sm" id="err-r4-ok" onclick="markErrorRow(4,'ok')">這句正確</button>
+                <button type="button" class="btn btn-sm" id="err-r4-bad" onclick="markErrorRow(4,'bad')">這句有錯</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="err-note-4">說明原因並訂正（提示：直角梯形有幾個直角？）：</label>
+              <textarea id="err-note-4" class="auto-input" placeholder="舉出反例並完成訂正..." oninput="autoGrow(this); handleInputSave('errNote4', this.value)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="margin-top:var(--space-md);" onclick="checkErrorAnalysis()">檢查我的批改結果</button>
+        <div id="err-check-feedback" class="feedback-box is-hidden"></div>
+      </div>
+    </section>
+
+    <!-- Section 8: Idea Box 靈感盒 -->
+    <section id="sec-idea" class="story-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">第 8 站｜沒有標準答案的思考遊樂場</span>
+          <h2>Idea Box 幾何靈感盒</h2>
+          <p class="section-desc">下面的問題沒有唯一標準答案！點擊「靈感面向卡」可以為你的思考增添新角度，自由寫下你的創意推理。</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <!-- Idea 1 -->
+        <article class="card">
+          <h3>靈感題 1｜生活中的幾何變身</h3>
+          <p>如果教室裡的黑板、書本、窗戶都不是長方形，而是變成「平行四邊形」或「梯形」，生活會發生什麼好玩或不方便的事？</p>
+          <div class="idea-cards">
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-1', '【生活經驗】堆疊書本與排桌椅會不會出現空隙？')">生活經驗：堆疊空隙</button>
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-1', '【開關門問題】門軸如果是斜的，門打開會卡到地板嗎？')">結構開關</button>
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-1', '【視覺美感】建築師為什麼有時故意用梯形屋頂或菱形窗戶？')">設計美感</button>
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-1', '【測量方便】如果不用直角，量長度跟面積會遇到什麼困難？')">測量比較</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="idea-1">我的靈感筆記：</label>
+            <textarea id="idea-1" class="auto-input" placeholder="點選上方靈感卡或直接寫下你的想法..." oninput="autoGrow(this); handleInputSave('idea1', this.value)"></textarea>
+          </div>
+        </article>
+
+        <!-- Idea 2 -->
+        <article class="card">
+          <h3>靈感題 2｜猜謎裁判的最少條件</h3>
+          <p>假設你要透過電話告訴沒見過「正方形」的朋友怎麼畫出它，最少要講幾個條件才不會畫成別的圖形？如果只講一半會變誰？</p>
+          <div class="idea-cards">
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-2', '【條件測試】如果只講「4 條邊等長」，朋友可能會畫出菱形。')">只講 4 邊等長</button>
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-2', '【條件測試】如果只講「4 個角都是直角」，朋友可能會畫出長方形。')">只講 4 個直角</button>
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-2', '【精簡挑戰】如果說是「有 1 個直角的菱形」，這樣夠了嗎？')">1 個直角的菱形</button>
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-2', '【對立觀點】講越多條件越安全，還是講最少條件最厲害？')">精簡 vs 完整</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="idea-2">我的靈感筆記：</label>
+            <textarea id="idea-2" class="auto-input" placeholder="試著當數學猜謎出題官..." oninput="autoGrow(this); handleInputSave('idea2', this.value)"></textarea>
+          </div>
+        </article>
+
+        <!-- Idea 3 -->
+        <article class="card is-ochre">
+          <h3>靈感題 3｜四邊形超能力進化論</h3>
+          <p>如果把正方形當成「全能隊長」，拉長它的一組對邊，或推斜它的四個角，它分別失去了什麼超能力，又保留了什麼超能力？</p>
+          <div class="idea-cards">
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-3', '【推斜變化】直角不見了，但對邊還是保持平行與等長！')">推斜後的保留</button>
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-3', '【拉長變化】四邊等長消失了，但四個直角還在，變成長方形。')">拉長後的保留</button>
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-3', '【家族連結】原來圖形之間不是孤單的，而是可以變身的！')">家族流動關係</button>
+            <button type="button" class="idea-pill" onclick="appendIdea('idea-3', '【反推思考】平行四邊形要加上什麼條件，才能升級成正方形？')">升級條件</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="idea-3">我的靈感筆記：</label>
+            <textarea id="idea-3" class="auto-input" placeholder="寫下你觀察到的幾何變身法則..." oninput="autoGrow(this); handleInputSave('idea3', this.value)"></textarea>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 9: 精熟測驗與繪本證書生成 -->
+    <section id="sec-quiz" class="story-section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">第 9 站｜成果檢核與結業榮譽</span>
+          <h2>精熟測驗與專屬繪本證書</h2>
+          <p class="section-desc">請先填寫你的姓名與座號，完成五道精熟挑戰題後，就能立即領取專屬於你的「四邊形家族探索家證書」！</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-grid-2" style="margin-bottom: var(--space-lg);">
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="student-name">學生姓名（將印在證書上）</label>
+            <input type="text" id="student-name" class="text-input" placeholder="例如：陳小光" oninput="handleInputSave('studentName', this.value)">
+          </div>
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="student-seat">班級座號</label>
+            <input type="text" id="student-seat" class="text-input" placeholder="例如：四年甲班 12 號" oninput="handleInputSave('studentSeat', this.value)">
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display:flex; flex-direction:column; gap:var(--space-lg);"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); align-items:center; margin-top:var(--space-lg);">
+          <button type="button" class="btn btn-primary" onclick="submitQuiz()">批改測驗並生成繪本證書</button>
+          <button type="button" class="btn btn-outline" id="btn-reset-all" onclick="resetAllData(this)">重設全部作答紀錄</button>
+          <span class="muted" id="quiz-validation-msg"></span>
+        </div>
+
+        <div id="quiz-result-box" class="feedback-box is-hidden"></div>
+
+        <!-- Storybook Certificate -->
+        <div id="certificate-panel" class="certificate-frame is-hidden" aria-live="polite">
+          <svg viewBox="0 0 180 64" width="180" aria-hidden="true" style="margin-bottom:var(--space-xs);">
+            <rect x="14" y="16" width="32" height="32" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+            <polygon points="75,16 105,16 115,48 65,48" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2.5" />
+            <polygon points="145,10 168,32 145,54 122,32" fill="var(--surface-container-high)" stroke="var(--data-3)" stroke-width="2.5" />
+          </svg>
+          <span class="kicker">四邊形家族大解密｜結業榮譽證書</span>
+          <h3 style="font-size: var(--headline-size); margin: var(--space-sm) 0;">恭喜 <span id="cert-name-out">幾何小偵探</span> 完成探索</h3>
+          <p id="cert-meta-out" style="margin:0; font-weight:700; color:var(--on-surface-variant);">座號：—｜挑戰等級：基礎｜測驗成績：0 / 100 分</p>
+          <div class="cert-badges" id="cert-badges-out"></div>
+          <p id="cert-comment-out" style="max-width:54ch; margin: var(--space-sm) auto var(--space-md);">
+            能運用邊長、直角與平行性質辨認四邊形，並用數學語言說明圖形間的家族包含關係！
+          </p>
+          <button type="button" class="btn btn-primary no-print" onclick="downloadCertificatePNG()">下載專屬證書 PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top: var(--space-2xl); text-align:center; color: var(--on-surface-variant); font-size:0.9rem;">
+      <p>教學設計依據：「四邊形家族大解密」國小四年級數學教案與 Van Hiele 幾何認知發展理論（第 0 層視覺辨識、第 1 層分析、第 2 層非形式演繹）。</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==========================================================
+       State & Persistence (notebookAppApi + Memory Safe Fallback)
+       ========================================================== */
+    const DEFAULT_STATE = {
+      difficulty: 'basic',
+      fontScale: 'md',
+      highContrast: false,
+      rulerOn: false,
+      goalsDone: [false, false, false, false],
+      priorQ1: '',
+      priorQ2: '',
+      poeCase: 'rot',
+      poePredictChoice: '',
+      poePredictReason: '',
+      poeExplainText: '',
+      vennPlaced: { trap: [], para: [], rect: [], rhom: [], sq: [] },
+      vennNoteTrap: '',
+      vennNotePara: '',
+      vennNoteSq: '',
+      tierAnswers: {
+        1: { a: '', b: '' },
+        2: { a: '', b: '' }
+      },
+      errMarks: { 1: '', 2: '', 3: '', 4: '' },
+      errNote1: '',
+      errNote2: '',
+      errNote3: '',
+      errNote4: '',
+      idea1: '',
+      idea2: '',
+      idea3: '',
+      studentName: '',
+      studentSeat: '',
+      quizAnswers: {},
+      quizSubmitted: false,
+      quizScore: 0
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let saveTimerId = null;
+
+    function updateSaveBadge(msg) {
+      const el = document.getElementById('save-status');
+      if (el) el.textContent = msg;
+    }
+
+    async function persistState() {
+      updateSaveBadge('儲存中…');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        updateSaveBadge('作答已自動儲存');
+      } catch (e) {
+        updateSaveBadge('暫存於目前頁面');
+      }
+      updateProgressStrip();
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimerId);
+      saveTimerId = setTimeout(persistState, 250);
+    }
+
+    function handleInputSave(key, value) {
+      appState[key] = value;
+      scheduleSave();
+    }
+
+    function autoGrow(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = Math.max(54, el.scrollHeight + 4) + 'px';
+    }
+
+    function autoGrowAll() {
+      document.querySelectorAll('.auto-input').forEach(autoGrow);
+    }
+
+    /* ==========================================================
+       UDL Toolbox: Font Scale, High Contrast, Reading Ruler, Timer
+       ========================================================== */
+    function setFontScale(mode) {
+      appState.fontScale = mode;
+      const html = document.documentElement;
+      html.classList.remove('font-large', 'font-xlarge');
+      if (mode === 'lg') html.classList.add('font-large');
+      if (mode === 'xl') html.classList.add('font-xlarge');
+
+      const map = { md: 'btn-font-md', lg: 'btn-font-lg', xl: 'btn-font-xl' };
+      Object.keys(map).forEach(function(k) {
+        const b = document.getElementById(map[k]);
+        if (b) b.classList.toggle('is-active', k === mode);
+      });
+      autoGrowAll();
+      scheduleSave();
+    }
+
+    function toggleContrast() {
+      appState.highContrast = !appState.highContrast;
+      document.documentElement.classList.toggle('is-high-contrast', appState.highContrast);
+      const b = document.getElementById('btn-contrast');
+      if (b) b.classList.toggle('is-active', appState.highContrast);
+      scheduleSave();
+    }
+
+    function toggleRuler() {
+      appState.rulerOn = !appState.rulerOn;
+      const r = document.getElementById('reading-ruler');
+      const b = document.getElementById('btn-ruler');
+      if (r) r.classList.toggle('is-on', appState.rulerOn);
+      if (b) b.classList.toggle('is-active', appState.rulerOn);
+      scheduleSave();
+    }
+
+    document.addEventListener('pointermove', function(e) {
+      if (!appState.rulerOn) return;
+      const r = document.getElementById('reading-ruler');
+      if (r) r.style.top = e.clientY + 'px';
+    });
+
+    /* Focus / Rest Timer */
+    let timerSeconds = 25 * 60;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('timer-display');
+      if (el) el.textContent = m + ':' + s;
+    }
+
+    function setTimerMode(mins) {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerSeconds = mins * 60;
+      const btn = document.getElementById('btn-timer-toggle');
+      if (btn) btn.textContent = '開始';
+      renderTimer();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      if (timerRunning) {
+        timerRunning = false;
+        clearInterval(timerInterval);
+        if (btn) btn.textContent = '繼續';
+      } else {
+        timerRunning = true;
+        if (btn) btn.textContent = '暫停';
+        timerInterval = setInterval(function() {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            if (btn) btn.textContent = '時間到';
+          }
+        }, 1000);
+      }
+    }
+
+    /* ==========================================================
+       Difficulty Toggle (基礎 / 進階 / 挑戰)
+       ========================================================== */
+    function setDifficulty(level) {
+      appState.difficulty = level;
+      ['basic', 'adv', 'chal'].forEach(function(k) {
+        const b = document.getElementById('diff-' + k);
+        if (b) b.classList.toggle('is-active', k === level);
+      });
+      const banner = document.getElementById('difficulty-banner');
+      if (banner) {
+        if (level === 'basic') {
+          banner.innerHTML = `目前模式：<strong>基礎（Van Hiele 第 0 層）</strong>——先從邊長顏色、直角記號與外觀特徵辨認四邊形。`;
+        } else if (level === 'adv') {
+          banner.innerHTML = `目前模式：<strong>進階（Van Hiele 第 1 層）</strong>——運用邊長、平行與垂直符號分析圖形性質，進行二分分類。`;
+        } else {
+          banner.innerHTML = `目前模式：<strong>挑戰（Van Hiele 第 2 層）</strong>——挑戰「最少定義條件」與「正方形同時是長方形與菱形」的家族包含說理！`;
+        }
+      }
+      renderQuiz();
+      scheduleSave();
+    }
+
+    /* ==========================================================
+       Section 1 & 2: Goals & Anatomy
+       ========================================================== */
+    function toggleGoal(idx) {
+      appState.goalsDone[idx] = !appState.goalsDone[idx];
+      syncGoalsUI();
+      scheduleSave();
+    }
+
+    function syncGoalsUI() {
+      appState.goalsDone.forEach(function(done, idx) {
+        const btn = document.getElementById('goal-btn-' + idx);
+        if (!btn) return;
+        btn.textContent = done ? '已達成此目標' : '標記為已掌握';
+        btn.classList.toggle('is-active', done);
+      });
+    }
+
+    const ANATOMY_INFO = {
+      side: `<strong>4 條邊（AB、BC、CD、DA）：</strong><br>圍成四邊形的 4 條直線段。等長的邊會畫上相同顏色與刻痕，方便比較。`,
+      vertex: `<strong>4 個頂點（A、B、C、D）：</strong><br>相鄰兩條邊相接的尖端就是頂點，所有四邊形都有 4 個頂點。`,
+      angle: `<strong>4 個角（∠A、∠B、∠C、∠D）：</strong><br>兩條鄰邊夾出來的張開大小就是角；如果剛好是 90°，會畫上直角記號「┐」。`,
+      opp: `<strong>對邊與對角：</strong><br>對面不相連的兩條邊叫「對邊」（例如紅色的 AB 和 CD）；對面的兩個角叫「對角」（∠A 和 ∠C）。`,
+      adj: `<strong>鄰邊與鄰角：</strong><br>共頂點相連的兩條邊叫「鄰邊」（例如橘色的 AB 和 BC）；同一條邊兩端的角叫「鄰角」。`
+    };
+
+    function highlightAnatomy(part) {
+      ['side', 'vertex', 'angle', 'opp', 'adj'].forEach(function(k) {
+        const b = document.getElementById('anat-btn-' + k);
+        if (b) b.classList.toggle('is-active', k === part);
+      });
+      const info = document.getElementById('anatomy-explain');
+      if (info) info.innerHTML = ANATOMY_INFO[part] || '';
+
+      const sides = ['anat-s1', 'anat-s2', 'anat-s3', 'anat-s4'];
+      const verts = ['anat-v1', 'anat-v2', 'anat-v3', 'anat-v4'];
+      const angs = ['anat-a1', 'anat-a2', 'anat-a3', 'anat-a4'];
+
+      sides.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) { el.setAttribute('stroke', 'var(--outline-variant)'); el.setAttribute('stroke-width', '2.5'); }
+      });
+      verts.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) { el.setAttribute('fill', 'var(--on-surface)'); el.setAttribute('r', '5'); }
+      });
+      angs.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('opacity', '0');
+      });
+
+      if (part === 'side') {
+        sides.forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) { el.setAttribute('stroke', 'var(--primary)'); el.setAttribute('stroke-width', '4.5'); }
+        });
+      } else if (part === 'vertex') {
+        verts.forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) { el.setAttribute('fill', 'var(--tertiary)'); el.setAttribute('r', '9'); }
+        });
+      } else if (part === 'angle') {
+        angs.forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('opacity', '1');
+        });
+      } else if (part === 'opp') {
+        ['anat-s1', 'anat-s3'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) { el.setAttribute('stroke', 'var(--data-3)'); el.setAttribute('stroke-width', '5'); }
+        });
+        ['anat-a1', 'anat-a3'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('opacity', '1');
+        });
+      } else if (part === 'adj') {
+        ['anat-s1', 'anat-s2'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) { el.setAttribute('stroke', 'var(--tertiary)'); el.setAttribute('stroke-width', '5'); }
+        });
+        ['anat-a1', 'anat-a2'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('opacity', '1');
+        });
+      }
+    }
+
+    /* ==========================================================
+       Section 3: Dynamic Geometry Lab (Coupler Strips + Coord)
+       ========================================================== */
+    let stripPts = [
+      { x: 140, y: 80, name: 'A' },
+      { x: 320, y: 80, name: 'B' },
+      { x: 320, y: 260, name: 'C' },
+      { x: 140, y: 260, name: 'D' }
+    ];
+    let stripBasePreset = 'square';
+    let draggingIndex = -1;
+
+    function switchLabMode(mode) {
+      const stripBtn = document.getElementById('tab-strip-btn');
+      const coordBtn = document.getElementById('tab-coord-btn');
+      const stripPanel = document.getElementById('lab-panel-strip');
+      const coordPanel = document.getElementById('lab-panel-coord');
+      if (stripBtn) stripBtn.classList.toggle('is-active', mode === 'strip');
+      if (coordBtn) coordBtn.classList.toggle('is-active', mode === 'coord');
+      if (stripPanel) stripPanel.classList.toggle('is-hidden', mode !== 'strip');
+      if (coordPanel) coordPanel.classList.toggle('is-hidden', mode !== 'coord');
+      if (mode === 'coord') renderCoordPlane();
+    }
+
+    function loadStripPreset(type) {
+      stripBasePreset = type;
+      const slider = document.getElementById('strip-tilt-slider');
+      const valOut = document.getElementById('strip-tilt-val');
+      if (slider) slider.value = 0;
+      if (valOut) valOut.textContent = '0';
+
+      if (type === 'square') {
+        stripPts = [{x:150,y:80,name:'A'},{x:330,y:80,name:'B'},{x:330,y:260,name:'C'},{x:150,y:260,name:'D'}];
+      } else if (type === 'rectangle') {
+        stripPts = [{x:110,y:100,name:'A'},{x:370,y:100,name:'B'},{x:370,y:240,name:'C'},{x:110,y:240,name:'D'}];
+      } else if (type === 'rhombus') {
+        stripPts = [{x:190,y:80,name:'A'},{x:360,y:80,name:'B'},{x:300,y:240,name:'C'},{x:130,y:240,name:'D'}];
+      } else if (type === 'parallelogram') {
+        stripPts = [{x:150,y:100,name:'A'},{x:370,y:100,name:'B'},{x:320,y:240,name:'C'},{x:100,y:240,name:'D'}];
+      } else if (type === 'trapezoid') {
+        stripPts = [{x:170,y:90,name:'A'},{x:310,y:90,name:'B'},{x:380,y:250,name:'C'},{x:100,y:250,name:'D'}];
+      } else {
+        stripPts = [{x:140,y:70,name:'A'},{x:330,y:100,name:'B'},{x:370,y:250,name:'C'},{x:110,y:220,name:'D'}];
+      }
+      renderStripSVG();
+    }
+
+    function applyTiltFromSlider(degVal) {
+      const deg = Number(degVal);
+      const valOut = document.getElementById('strip-tilt-val');
+      if (valOut) valOut.textContent = String(deg);
+
+      const rad = (deg * Math.PI) / 180;
+      const w = (stripBasePreset === 'rectangle' || stripBasePreset === 'parallelogram') ? 240 : 170;
+      const h = (stripBasePreset === 'rectangle' || stripBasePreset === 'parallelogram') ? 140 : 170;
+      const dx = Math.round((Math.sin(rad) * h) / 10) * 10;
+      const dy = Math.round((Math.cos(rad) * h) / 10) * 10;
+      const baseBottomY = 260;
+      const leftX = 240 - Math.round(w / 2);
+      stripPts = [
+        { x: leftX + dx, y: baseBottomY - dy, name: 'A' },
+        { x: leftX + w + dx, y: baseBottomY - dy, name: 'B' },
+        { x: leftX + w, y: baseBottomY, name: 'C' },
+        { x: leftX, y: baseBottomY, name: 'D' }
+      ];
+      renderStripSVG();
+    }
+
+    function dist(p, q) {
+      return Math.hypot(p.x - q.x, p.y - q.y);
+    }
+
+    function calcAngle(prev, curr, next) {
+      const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
+      const v2x = next.x - curr.x, v2y = next.y - curr.y;
+      const m1 = Math.hypot(v1x, v1y), m2 = Math.hypot(v2x, v2y);
+      if (m1 < 1e-6 || m2 < 1e-6) return 0;
+      const cosA = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (m1 * m2)));
+      return (Math.acos(cosA) * 180) / Math.PI;
+    }
+
+    function isParallel(p1, p2, p3, p4) {
+      const ux = p2.x - p1.x, uy = p2.y - p1.y;
+      const vx = p4.x - p3.x, vy = p4.y - p3.y;
+      const mu = Math.hypot(ux, uy), mv = Math.hypot(vx, vy);
+      if (mu < 1 || mv < 1) return false;
+      const cross = Math.abs(ux * vy - uy * vx) / (mu * mv);
+      return cross < 0.045; // ~2.5 deg tolerance for hand drag
+    }
+
+    function renderStripSVG() {
+      const poly = document.getElementById('strip-poly');
+      const gEdges = document.getElementById('strip-edges');
+      const gMarks = document.getElementById('strip-marks');
+      const gLabels = document.getElementById('strip-labels');
+      const gHandles = document.getElementById('strip-handles');
+      if (!poly || !gEdges || !gMarks || !gLabels || !gHandles) return;
+
+      poly.setAttribute('points', stripPts.map(function(p) { return p.x + ',' + p.y; }).join(' '));
+
+      const lengths = [
+        dist(stripPts[0], stripPts[1]),
+        dist(stripPts[1], stripPts[2]),
+        dist(stripPts[2], stripPts[3]),
+        dist(stripPts[3], stripPts[0])
+      ];
+      const angles = [
+        calcAngle(stripPts[3], stripPts[0], stripPts[1]),
+        calcAngle(stripPts[0], stripPts[1], stripPts[2]),
+        calcAngle(stripPts[1], stripPts[2], stripPts[3]),
+        calcAngle(stripPts[2], stripPts[3], stripPts[0])
+      ];
+
+      // Group equal side lengths within 4px tolerance
+      const palette = ['var(--primary)', 'var(--tertiary)', 'var(--data-4)', 'var(--data-3)'];
+      const sideGroups = [];
+      lengths.forEach(function(len, i) {
+        let found = -1;
+        for (let g = 0; g < sideGroups.length; g++) {
+          if (Math.abs(sideGroups[g].len - len) < 4) { found = g; break; }
+        }
+        if (found === -1) sideGroups.push({ len: len, indices: [i] });
+        else sideGroups[found].indices.push(i);
+      });
+
+      const edgeColors = [0, 1, 2, 3].map(function() { return 'var(--on-surface-variant)'; });
+      const tickCounts = [0, 0, 0, 0];
+      let groupColorIdx = 0;
+      sideGroups.forEach(function(grp) {
+        if (grp.indices.length >= 2) {
+          const col = palette[groupColorIdx % palette.length];
+          const ticks = groupColorIdx + 1;
+          grp.indices.forEach(function(idx) {
+            edgeColors[idx] = col;
+            tickCounts[idx] = ticks;
+          });
+          groupColorIdx++;
+        }
+      });
+
+      let edgesHTML = '';
+      let marksHTML = '';
+      let labelsHTML = '';
+      let handlesHTML = '';
+
+      for (let i = 0; i < 4; i++) {
+        const p1 = stripPts[i], p2 = stripPts[(i + 1) % 4];
+        edgesHTML += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${edgeColors[i]}" stroke-width="5" stroke-linecap="round" />`;
+
+        // Tick marks on equal edges
+        if (tickCounts[i] > 0) {
+          const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+          const dx = p2.x - p1.x, dy = p2.y - p1.y;
+          const d = Math.hypot(dx, dy) || 1;
+          const nx = -dy / d, ny = dx / d;
+          const ux = dx / d, uy = dy / d;
+          for (let t = 0; t < tickCounts[i]; t++) {
+            const offset = (t - (tickCounts[i] - 1) / 2) * 7;
+            const cx = mx + ux * offset, cy = my + uy * offset;
+            marksHTML += `<line x1="${cx - nx * 6}" y1="${cy - ny * 6}" x2="${cx + nx * 6}" y2="${cy + ny * 6}" stroke="${edgeColors[i]}" stroke-width="2.5" />`;
+          }
+        }
+
+        // Right angle square marker
+        if (Math.abs(angles[i] - 90) < 3.5) {
+          const prev = stripPts[(i + 3) % 4];
+          const next = stripPts[(i + 1) % 4];
+          const d1 = Math.hypot(prev.x - p1.x, prev.y - p1.y) || 1;
+          const d2 = Math.hypot(next.x - p1.x, next.y - p1.y) || 1;
+          const r = 14;
+          const u1x = ((prev.x - p1.x) / d1) * r, u1y = ((prev.y - p1.y) / d1) * r;
+          const u2x = ((next.x - p1.x) / d2) * r, u2y = ((next.y - p1.y) / d2) * r;
+          marksHTML += `<polyline points="${p1.x + u1x},${p1.y + u1y} ${p1.x + u1x + u2x},${p1.y + u1y + u2y} ${p1.x + u2x},${p1.y + u2y}" fill="none" stroke="var(--primary)" stroke-width="2.2" />`;
+        }
+
+        labelsHTML += `<text x="${p1.x + (p1.x < 240 ? -18 : 12)}" y="${p1.y + (p1.y < 170 ? -12 : 20)}" font-size="14" font-weight="700" fill="var(--on-surface)">${p1.name}</text>`;
+        handlesHTML += `<circle cx="${p1.x}" cy="${p1.y}" r="10" fill="var(--background)" stroke="var(--primary)" stroke-width="3" class="vertex-handle" data-vidx="${i}" />`;
+      }
+
+      // Parallel pair checks
+      const pTopBot = isParallel(stripPts[0], stripPts[1], stripPts[3], stripPts[2]);
+      const pLeftRight = isParallel(stripPts[1], stripPts[2], stripPts[0], stripPts[3]);
+      const parallelCount = (pTopBot ? 1 : 0) + (pLeftRight ? 1 : 0);
+
+      gEdges.innerHTML = edgesHTML;
+      gMarks.innerHTML = marksHTML;
+      gLabels.innerHTML = labelsHTML;
+      gHandles.innerHTML = handlesHTML;
+
+      // Bind handle pointer events
+      gHandles.querySelectorAll('.vertex-handle').forEach(function(h) {
+        h.addEventListener('pointerdown', function(ev) {
+          draggingIndex = Number(h.getAttribute('data-vidx'));
+          ev.target.setPointerCapture(ev.pointerId);
+        });
+      });
+
+      // Update readout metrics
+      const sideUnits = lengths.map(function(l) { return (l / 20).toFixed(1); });
+      const angRounded = angles.map(function(a) { return Math.round(a) + '°'; });
+      const rightCount = angles.filter(function(a) { return Math.abs(a - 90) < 3.5; }).length;
+
+      const rSides = document.getElementById('readout-sides');
+      const rAngs = document.getElementById('readout-angles');
+      const rPar = document.getElementById('readout-parallel');
+      const rRight = document.getElementById('readout-rights');
+      if (rSides) rSides.textContent = sideUnits.join(', ');
+      if (rAngs) rAngs.textContent = angRounded.join(', ');
+      if (rPar) rPar.textContent = parallelCount === 0 ? '0 組對邊平行' : (parallelCount === 1 ? '只有 1 組對邊平行' : '2 組對邊互相平行');
+      if (rRight) rRight.textContent = rightCount + ' 個直角';
+
+      // Classify shape
+      const all4Equal = Math.max.apply(null, lengths) - Math.min.apply(null, lengths) < 6;
+      const all4Right = rightCount === 4;
+      let shapeTitle = '一般四邊形';
+      let shapeDesc = '有 4 條邊、4 個頂點與 4 個角，沒有固定平行的對邊。';
+
+      if (all4Equal && all4Right) {
+        shapeTitle = '正方形（兼任長方形與菱形）';
+        shapeDesc = '4 條邊都等長，且 4 個角都是直角（90°），同時滿足長方形與菱形的條件！';
+      } else if (all4Right) {
+        shapeTitle = '長方形（矩形）';
+        shapeDesc = '4 個角都是直角，且兩組對邊平行又等長。';
+      } else if (all4Equal && parallelCount === 2) {
+        shapeTitle = '菱形';
+        shapeDesc = '4 條邊都等長，兩組對邊互相平行，但四個角不是直角。';
+      } else if (parallelCount === 2) {
+        shapeTitle = '平行四邊形';
+        shapeDesc = '兩組對邊互相平行，且兩組對邊分別等長。';
+      } else if (parallelCount === 1) {
+        shapeTitle = '梯形';
+        shapeDesc = '只有一組對邊互相平行，另一組對邊不平行。';
+      }
+      const nEl = document.getElementById('strip-shape-name');
+      const dEl = document.getElementById('strip-shape-reason');
+      if (nEl) nEl.textContent = shapeTitle;
+      if (dEl) dEl.textContent = shapeDesc;
+    }
+
+    const stripSvg = document.getElementById('strip-svg');
+    if (stripSvg) {
+      stripSvg.addEventListener('pointermove', function(e) {
+        if (draggingIndex < 0) return;
+        const rect = stripSvg.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 480;
+        const y = ((e.clientY - rect.top) / rect.height) * 340;
+        stripPts[draggingIndex].x = Math.max(30, Math.min(450, Math.round(x / 10) * 10));
+        stripPts[draggingIndex].y = Math.max(30, Math.min(310, Math.round(y / 10) * 10));
+        renderStripSVG();
+      });
+      stripSvg.addEventListener('pointerup', function() { draggingIndex = -1; });
+      stripSvg.addEventListener('pointercancel', function() { draggingIndex = -1; });
+    }
+
+    /* Mode B: Offline Coordinate Plane */
+    let coordBasePts = [[-2, 2], [2, 2], [2, -2], [-2, -2]];
+    let coordRotDeg = 0;
+
+    function renderCoordPlane() {
+      const gGrid = document.getElementById('coord-grid');
+      const poly = document.getElementById('coord-poly');
+      const gDots = document.getElementById('coord-vertex-dots');
+      const txtEl = document.getElementById('coord-points-text');
+      if (!gGrid || !poly || !gDots) return;
+
+      const cx = 240, cy = 170, scale = 26;
+      let gridHTML = '';
+      for (let gx = -6; gx <= 6; gx++) {
+        const px = cx + gx * scale;
+        gridHTML += `<line x1="${px}" y1="14" x2="${px}" y2="326" stroke="${gx === 0 ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="${gx === 0 ? 1.8 : 1}" />`;
+      }
+      for (let gy = -5; gy <= 5; gy++) {
+        const py = cy - gy * scale;
+        gridHTML += `<line x1="40" y1="${py}" x2="440" y2="${py}" stroke="${gy === 0 ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="${gy === 0 ? 1.8 : 1}" />`;
+      }
+      gGrid.innerHTML = gridHTML;
+
+      const rad = (coordRotDeg * Math.PI) / 180;
+      const rotated = coordBasePts.map(function(pt) {
+        const rx = pt[0] * Math.cos(rad) - pt[1] * Math.sin(rad);
+        const ry = pt[0] * Math.sin(rad) + pt[1] * Math.cos(rad);
+        return [rx, ry];
+      });
+
+      poly.setAttribute('points', rotated.map(function(p) {
+        return (cx + p[0] * scale).toFixed(1) + ',' + (cy - p[1] * scale).toFixed(1);
+      }).join(' '));
+
+      const names = ['A', 'B', 'C', 'D'];
+      let dotsHTML = '';
+      const coordStrings = [];
+      rotated.forEach(function(p, idx) {
+        const sx = cx + p[0] * scale;
+        const sy = cy - p[1] * scale;
+        dotsHTML += `<circle cx="${sx}" cy="${sy}" r="5.5" fill="var(--primary)" />`;
+        dotsHTML += `<text x="${sx + 8}" y="${sy - 6}" font-size="12" font-weight="700" fill="var(--on-surface)">${names[idx]}</text>`;
+        coordStrings.push(`${names[idx]}(${p[0].toFixed(1)}, ${p[1].toFixed(1)})`);
+      });
+      gDots.innerHTML = dotsHTML;
+      if (txtEl) txtEl.textContent = coordStrings.join(', ');
+    }
+
+    function setCoordRotation(val) {
+      coordRotDeg = Number(val);
+      const out = document.getElementById('coord-rot-val');
+      if (out) out.textContent = String(coordRotDeg);
+      renderCoordPlane();
+    }
+
+    function runPresetCmd(btnEl) {
+      if (!btnEl) return;
+      const cmd = btnEl.getAttribute('data-cmd') || '';
+      const inp = document.getElementById('coord-cmd-input');
+      if (inp) inp.value = cmd;
+      runCoordCommand();
+    }
+
+    function runCoordCommand() {
+      const inp = document.getElementById('coord-cmd-input');
+      if (!inp) return;
+      const raw = inp.value.trim();
+      const lower = raw.toLowerCase();
+
+      if (lower.startsWith('square')) {
+        const m = raw.match(/[\d.]+/);
+        const s = m ? Math.min(7, Math.max(1, Number(m[0]))) / 2 : 2;
+        coordBasePts = [[-s, s], [s, s], [s, -s], [-s, -s]];
+      } else if (lower.startsWith('rectangle')) {
+        const nums = raw.match(/[\d.]+/g) || ['6', '3'];
+        const hw = Math.min(9, Number(nums[0] || 6)) / 2;
+        const hh = Math.min(7, Number(nums[1] || 3)) / 2;
+        coordBasePts = [[-hw, hh], [hw, hh], [hw, -hh], [-hw, -hh]];
+      } else if (lower.startsWith('rhombus')) {
+        const nums = raw.match(/[\d.]+/g) || ['4', '60'];
+        const s = Math.min(6, Number(nums[0] || 4));
+        const ang = (Number(nums[1] || 60) * Math.PI) / 180;
+        const dx = s * Math.cos(ang), dy = s * Math.sin(ang);
+        const cxOff = (s + dx) / 2, cyOff = dy / 2;
+        coordBasePts = [[-cxOff + dx, cyOff], [-cxOff + dx + s, cyOff], [-cxOff + s, -cyOff], [-cxOff, -cyOff]];
+      } else if (lower.startsWith('parallelogram')) {
+        const nums = raw.match(/[\d.]+/g) || ['5', '3', '65'];
+        const w = Math.min(7, Number(nums[0] || 5));
+        const hSide = Math.min(5, Number(nums[1] || 3));
+        const ang = (Number(nums[2] || 65) * Math.PI) / 180;
+        const dx = hSide * Math.cos(ang), dy = hSide * Math.sin(ang);
+        const cxOff = (w + dx) / 2, cyOff = dy / 2;
+        coordBasePts = [[-cxOff + dx, cyOff], [-cxOff + dx + w, cyOff], [-cxOff + w, -cyOff], [-cxOff, -cyOff]];
+      } else if (lower.startsWith('trapezoid')) {
+        const nums = raw.match(/[\d.]+/g) || ['3', '6', '4'];
+        const top = Math.min(7, Number(nums[0] || 3)) / 2;
+        const bot = Math.min(9, Number(nums[1] || 6)) / 2;
+        const hh = Math.min(7, Number(nums[2] || 4)) / 2;
+        coordBasePts = [[-top, hh], [top, hh], [bot, -hh], [-bot, -hh]];
+      } else if (lower.startsWith('rotate')) {
+        const m = raw.match(/[\d.]+/);
+        const deg = m ? Math.min(90, Math.max(0, Number(m[0]))) : 45;
+        const sl = document.getElementById('coord-rot-slider');
+        if (sl) sl.value = deg;
+        setCoordRotation(deg);
+        return;
+      }
+      renderCoordPlane();
+    }
+
+    /* ==========================================================
+       Section 4: POE Interactive Module
+       ========================================================== */
+    let poeMarks = { right: true, tick: true };
+    let poeSliderVal = 0;
+
+    function switchPoeCase(mode) {
+      appState.poeCase = mode;
+      const bRot = document.getElementById('poe-tab-rot');
+      const bSlant = document.getElementById('poe-tab-slant');
+      if (bRot) bRot.classList.toggle('is-active', mode === 'rot');
+      if (bSlant) bSlant.classList.toggle('is-active', mode === 'slant');
+
+      const title = document.getElementById('poe-p-title');
+      const opts = document.getElementById('poe-p-options');
+      const slLabel = document.getElementById('poe-slider-label');
+      const sl = document.getElementById('poe-slider');
+      const hintTitle = document.getElementById('poe-hint-title');
+      const hintBody = document.getElementById('poe-hint-body');
+
+      if (mode === 'rot') {
+        if (title) title.textContent = '如果把正方形轉 45° 變成「尖尖朝上」，它還是正方形嗎？';
+        if (slLabel) slLabel.textContent = '旋轉角度';
+        if (sl) { sl.max = '45'; sl.value = '0'; }
+        if (opts) {
+          opts.innerHTML = `
+            <button type="button" class="option-btn" onclick="choosePoePredict('still')">還是正方形</button>
+            <button type="button" class="option-btn" onclick="choosePoePredict('changed')">不是了，變成菱形</button>
+            <button type="button" class="option-btn" onclick="choosePoePredict('unsure')">不確定，想檢查看看</button>`;
+        }
+        if (hintTitle) hintTitle.textContent = '核心觀念：方向改變，性質不變！';
+        if (hintBody) hintBody.textContent = '正方形的定義是「4 個角都是直角，且 4 條邊等長」。旋轉 45 度只是轉動擺放方向，它的直角和等長邊通通都在，所以依然是正方形！';
+      } else {
+        if (title) title.textContent = '如果用扣條做一個長方形，輕輕推斜它的上方邊，哪些性質會改變？';
+        if (slLabel) slLabel.textContent = '推斜角度';
+        if (sl) { sl.max = '35'; sl.value = '0'; }
+        if (opts) {
+          opts.innerHTML = `
+            <button type="button" class="option-btn" onclick="choosePoePredict('still')">四個角還是直角，還是長方形</button>
+            <button type="button" class="option-btn" onclick="choosePoePredict('changed')">直角消失了，但對邊依然平行且等長，變成平行四邊形</button>
+            <button type="button" class="option-btn" onclick="choosePoePredict('unsure')">邊長會變長或變短</button>`;
+        }
+        if (hintTitle) hintTitle.textContent = '核心觀念：扣條長度沒變，但角變了！';
+        if (hintBody) hintBody.textContent = '長方形推斜後，4 條扣條長度沒有改變，對邊依然互相平行且等長；但原本的 4 個直角消失了，所以它從長方形變成了一般的平行四邊形！';
+      }
+      updatePoeVisual(0);
+      scheduleSave();
+    }
+
+    function choosePoePredict(choice) {
+      appState.poePredictChoice = choice;
+      const btns = document.querySelectorAll('#poe-p-options .option-btn');
+      btns.forEach(function(b) { b.classList.remove('is-chosen'); });
+      const idx = choice === 'still' ? 0 : (choice === 'changed' ? 1 : 2);
+      if (btns[idx]) btns[idx].classList.add('is-chosen');
+      scheduleSave();
+    }
+
+    function togglePoeMark(kind) {
+      poeMarks[kind] = !poeMarks[kind];
+      const b = document.getElementById('poe-mark-' + kind);
+      if (b) b.classList.toggle('is-active', poeMarks[kind]);
+      updatePoeVisual(poeSliderVal);
+    }
+
+    function togglePoeHint() {
+      const box = document.getElementById('poe-hint-box');
+      if (box) box.classList.toggle('is-hidden');
+    }
+
+    function updatePoeVisual(val) {
+      poeSliderVal = Number(val);
+      const valEl = document.getElementById('poe-slider-val');
+      if (valEl) valEl.textContent = String(poeSliderVal);
+      const g = document.getElementById('poe-shape-group');
+      const readout = document.getElementById('poe-obs-readout');
+      if (!g) return;
+
+      if (appState.poeCase === 'rot') {
+        const s = 90;
+        let inner = `<g transform="translate(130,100) rotate(${poeSliderVal})">`;
+        inner += `<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3" />`;
+        if (poeMarks.right) {
+          inner += `<polyline points="${-s/2},${-s/2+12} ${-s/2+12},${-s/2+12} ${-s/2+12},${-s/2}" fill="none" stroke="var(--primary)" stroke-width="2" />`;
+          inner += `<polyline points="${s/2-12},${-s/2} ${s/2-12},${-s/2+12} ${s/2},${-s/2+12}" fill="none" stroke="var(--primary)" stroke-width="2" />`;
+          inner += `<polyline points="${s/2},${s/2-12} ${s/2-12},${s/2-12} ${s/2-12},${s/2}" fill="none" stroke="var(--primary)" stroke-width="2" />`;
+          inner += `<polyline points="${-s/2+12},${s/2} ${-s/2+12},${s/2-12} ${-s/2},${s/2-12}" fill="none" stroke="var(--primary)" stroke-width="2" />`;
+        }
+        if (poeMarks.tick) {
+          inner += `<line x1="0" y1="${-s/2-5}" x2="0" y2="${-s/2+5}" stroke="var(--tertiary)" stroke-width="2.5" />`;
+          inner += `<line x1="0" y1="${s/2-5}" x2="0" y2="${s/2+5}" stroke="var(--tertiary)" stroke-width="2.5" />`;
+          inner += `<line x1="${-s/2-5}" y1="0" x2="${-s/2+5}" y2="0" stroke="var(--tertiary)" stroke-width="2.5" />`;
+          inner += `<line x1="${s/2-5}" y1="0" x2="${s/2+5}" y2="0" stroke="var(--tertiary)" stroke-width="2.5" />`;
+        }
+        inner += `</g>`;
+        g.innerHTML = inner;
+        if (readout) readout.textContent = `旋轉 ${poeSliderVal}°：直角數量仍有 4 個｜4 條邊皆等長`;
+      } else {
+        const rad = (poeSliderVal * Math.PI) / 180;
+        const w = 130, h = 80;
+        const dx = Math.sin(rad) * h, dy = Math.cos(rad) * h;
+        const x0 = 60, y0 = 145;
+        const p1 = [x0 + dx, y0 - dy], p2 = [x0 + w + dx, y0 - dy], p3 = [x0 + w, y0], p4 = [x0, y0];
+        let inner = `<polygon points="${p1} ${p2} ${p3} ${p4}" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="3" stroke-linejoin="round" />`;
+        if (poeMarks.right && poeSliderVal < 2) {
+          inner += `<polyline points="${x0},${y0-12} ${x0+12},${y0-12} ${x0+12},${y0}" fill="none" stroke="var(--primary)" stroke-width="2" />`;
+          inner += `<polyline points="${x0+w-12},${y0} ${x0+w-12},${y0-12} ${x0+w},${y0-12}" fill="none" stroke="var(--primary)" stroke-width="2" />`;
+        }
+        if (poeMarks.tick) {
+          const topMidX = (p1[0] + p2[0]) / 2, topMidY = p1[1];
+          const botMidX = (p4[0] + p3[0]) / 2, botMidY = p4[1];
+          inner += `<line x1="${topMidX}" y1="${topMidY-5}" x2="${topMidX}" y2="${topMidY+5}" stroke="var(--primary)" stroke-width="2.5" />`;
+          inner += `<line x1="${botMidX}" y1="${botMidY-5}" x2="${botMidX}" y2="${botMidY+5}" stroke="var(--primary)" stroke-width="2.5" />`;
+        }
+        g.innerHTML = inner;
+        if (readout) {
+          readout.textContent = poeSliderVal < 2
+            ? '推斜 0°：4 個直角，兩組對邊平行且等長（長方形）'
+            : `推斜 ${poeSliderVal}°：直角變成 0 個，但兩組對邊依然平行且等長（平行四邊形）`;
+        }
+      }
+    }
+
+    /* ==========================================================
+       Section 5: Multi-Representation & Matching Challenge
+       ========================================================== */
+    const SHAPE_REPS = {
+      trapezoid: {
+        title: '梯形 (Trapezoid)',
+        text: '只有一組對邊互相平行的四邊形。另外一組對邊一定會漸漸靠近或張開。',
+        formula: '一組對邊：AB // CD，另一組：AD 與 BC 不平行',
+        minCond: '最少條件：確認「只有一組對邊平行」即可辨認！',
+        colIndex: 1,
+        points: '95,55 205,55 245,155 55,155',
+        fill: 'var(--tertiary-container)',
+        stroke: 'var(--tertiary)',
+        rights: []
+      },
+      parallelogram: {
+        title: '平行四邊形 (Parallelogram)',
+        text: '兩組對邊分別互相平行的四邊形，同時兩組對邊也會分別一樣長、對角一樣大。',
+        formula: 'AB // CD 且 AD // BC（AB = CD，AD = BC）',
+        minCond: '最少條件：確認「兩組對邊互相平行」或「兩組對邊等長」。',
+        colIndex: 2,
+        points: '100,55 245,55 200,155 55,155',
+        fill: 'var(--surface-container)',
+        stroke: 'var(--data-4)',
+        rights: []
+      },
+      rectangle: {
+        title: '長方形 (Rectangle)',
+        text: '四個角都是直角（90°）的四邊形，同時兩組對邊互相平行且對邊等長。',
+        formula: '∠A = ∠B = ∠C = ∠D = 90°（且 AB // CD，AD // BC）',
+        minCond: '最少條件：確認「四個角都是直角」即可（正方形也是長方形的一種）。',
+        colIndex: 3,
+        points: '65,55 235,55 235,145 65,145',
+        fill: 'var(--primary-container)',
+        stroke: 'var(--primary)',
+        rights: [[65,55],[235,55],[235,145],[65,145]]
+      },
+      rhombus: {
+        title: '菱形 (Rhombus)',
+        text: '四條邊都一樣長的四邊形，同時兩組對邊互相平行，兩組鄰邊也等長。',
+        formula: 'AB = BC = CD = DA（且 AB // CD，AD // BC）',
+        minCond: '最少條件：確認「四條邊都等長」即可（正方形也是菱形的一種）。',
+        colIndex: 4,
+        points: '150,35 230,100 150,165 70,100',
+        fill: 'var(--surface-container-high)',
+        stroke: 'var(--data-3)',
+        rights: []
+      },
+      square: {
+        title: '正方形 (Square)',
+        text: '四個角都是直角，而且四條邊都等長的四邊形！集長方形與菱形的性質於一身。',
+        formula: 'AB = BC = CD = DA 且 ∠A = ∠B = ∠C = ∠D = 90°',
+        minCond: '最少條件：「四個角都是直角」且「四條邊等長」。',
+        colIndex: 5,
+        points: '95,45 205,45 205,155 95,155',
+        fill: 'var(--primary-container)',
+        stroke: 'var(--primary)',
+        rights: [[95,45],[205,45],[205,155],[95,155]]
+      }
+    };
+
+    let currentRepShape = 'trapezoid';
+    let repRotated = false;
+
+    function selectShapeRep(shape) {
+      currentRepShape = shape;
+      Object.keys(SHAPE_REPS).forEach(function(k) {
+        const b = document.getElementById('rep-btn-' + k);
+        if (b) b.classList.toggle('is-active', k === shape);
+      });
+      renderShapeRep();
+    }
+
+    function toggleRepRotate() {
+      repRotated = !repRotated;
+      renderShapeRep();
+    }
+
+    function renderShapeRep() {
+      const data = SHAPE_REPS[currentRepShape];
+      if (!data) return;
+      const tEl = document.getElementById('rep-title');
+      const pEl = document.getElementById('rep-text');
+      const fEl = document.getElementById('rep-formula');
+      const mEl = document.getElementById('rep-min-cond');
+      if (tEl) tEl.textContent = data.title;
+      if (pEl) pEl.textContent = data.text;
+      if (fEl) fEl.textContent = data.formula;
+      if (mEl) mEl.textContent = data.minCond;
+
+      const svg = document.getElementById('rep-svg');
+      if (svg) {
+        const rot = repRotated ? 'transform="rotate(45 150 100)"' : '';
+        let rightMarks = '';
+        if (data.rights.length > 0) {
+          rightMarks = `
+            <polyline points="65,67 77,67 77,55" fill="none" stroke="${data.stroke}" stroke-width="2" />`;
+          if (currentRepShape === 'square') {
+            rightMarks = `<polyline points="95,57 107,57 107,45" fill="none" stroke="${data.stroke}" stroke-width="2" />`;
+          }
+        }
+        svg.innerHTML = `<g ${rot}>
+          <polygon points="${data.points}" fill="${data.fill}" stroke="${data.stroke}" stroke-width="3" stroke-linejoin="round" />
+          ${rightMarks}
+        </g>`;
+      }
+
+      // Highlight active column in table
+      const table = document.getElementById('rep-table-body');
+      if (table) {
+        table.querySelectorAll('tr').forEach(function(tr) {
+          const cells = tr.querySelectorAll('td');
+          const hasCheck = cells[data.colIndex] && cells[data.colIndex].textContent.trim() === '✓';
+          tr.classList.toggle('is-highlighted', hasCheck);
+          cells.forEach(function(td, idx) {
+            td.style.fontWeight = idx === data.colIndex ? '800' : '';
+          });
+        });
+      }
+    }
+
+    /* Card Matching Game */
+    const MATCH_ITEMS = [
+      { id: 'trap', name: '梯形', prop: '只有一組對邊平行', pts: '18,8 42,8 52,32 8,32' },
+      { id: 'para', name: '平行四邊形', prop: '兩組對邊平行，且對邊等長', pts: '16,8 52,8 44,32 8,32' },
+      { id: 'rect', name: '長方形', prop: '四個角都是直角（對邊等長）', pts: '8,10 52,10 52,30 8,30' },
+      { id: 'rhom', name: '菱形', prop: '四條邊等長（兩組對邊平行）', pts: '30,4 52,20 30,36 8,20' },
+      { id: 'sq', name: '正方形', prop: '四個角直角且四邊等長', pts: '15,5 45,5 45,35 15,35' }
+    ];
+    let matchSelection = { svg: null, name: null, prop: null };
+    let matchedIds = [];
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function initMatchGame() {
+      const colSvg = document.getElementById('match-col-svg');
+      const colName = document.getElementById('match-col-name');
+      const colProp = document.getElementById('match-col-prop');
+      if (!colSvg || !colName || !colProp) return;
+
+      const sList = shuffleArray(MATCH_ITEMS);
+      const nList = shuffleArray(MATCH_ITEMS);
+      const pList = shuffleArray(MATCH_ITEMS);
+
+      colSvg.innerHTML = sList.map(function(item) {
+        return `<button type="button" class="match-card" data-col="svg" data-id="${item.id}" onclick="selectMatchCard('svg','${item.id}',this)">
+          <svg viewBox="0 0 60 40" width="54" height="36" aria-hidden="true">
+            <polygon points="${item.pts}" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+          </svg>
+          <span>圖形卡</span>
+        </button>`;
+      }).join('');
+
+      colName.innerHTML = nList.map(function(item) {
+        return `<button type="button" class="match-card" data-col="name" data-id="${item.id}" onclick="selectMatchCard('name','${item.id}',this)">
+          <strong>${item.name}</strong>
+        </button>`;
+      }).join('');
+
+      colProp.innerHTML = pList.map(function(item) {
+        return `<button type="button" class="match-card" data-col="prop" data-id="${item.id}" onclick="selectMatchCard('prop','${item.id}',this)">
+          <span>${item.prop}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function resetMatchGame() {
+      matchSelection = { svg: null, name: null, prop: null };
+      matchedIds = [];
+      const pill = document.getElementById('match-score-pill');
+      const fb = document.getElementById('match-feedback');
+      if (pill) pill.textContent = '已完成 0 / 5 組';
+      if (fb) fb.classList.add('is-hidden');
+      initMatchGame();
+    }
+
+    function selectMatchCard(col, id, btnEl) {
+      if (matchedIds.indexOf(id) !== -1 && btnEl.classList.contains('is-matched')) return;
+      document.querySelectorAll(`.match-card[data-col="${col}"]`).forEach(function(el) {
+        el.classList.remove('is-selected');
+      });
+      btnEl.classList.add('is-selected');
+      matchSelection[col] = { id: id, el: btnEl };
+
+      if (matchSelection.svg && matchSelection.name && matchSelection.prop) {
+        const fb = document.getElementById('match-feedback');
+        if (matchSelection.svg.id === matchSelection.name.id && matchSelection.name.id === matchSelection.prop.id) {
+          matchedIds.push(matchSelection.svg.id);
+          ['svg', 'name', 'prop'].forEach(function(c) {
+            matchSelection[c].el.classList.remove('is-selected');
+            matchSelection[c].el.classList.add('is-matched');
+          });
+          if (fb) {
+            fb.classList.remove('is-hidden', 'is-warn');
+            fb.textContent = '配對成功！圖形、名稱與性質完全相符！';
+          }
+        } else {
+          ['svg', 'name', 'prop'].forEach(function(c) {
+            matchSelection[c].el.classList.remove('is-selected');
+          });
+          if (fb) {
+            fb.classList.remove('is-hidden');
+            fb.classList.add('is-warn');
+            fb.textContent = '這三張不太搭喔！再檢查一次平行線組數與直角記號。';
+          }
+        }
+        matchSelection = { svg: null, name: null, prop: null };
+        const pill = document.getElementById('match-score-pill');
+        if (pill) pill.textContent = `已完成 ${matchedIds.length} / 5 組`;
+      }
+    }
+
+    /* ==========================================================
+       Section 6: Venn Diagram (True Structure Diagram)
+       ========================================================== */
+    let activeVennChip = null;
+
+    function pickVennChip(chipName) {
+      activeVennChip = chipName;
+      document.querySelectorAll('.venn-chip').forEach(function(c) {
+        c.classList.toggle('is-picked', c.getAttribute('data-chip') === chipName);
+      });
+    }
+
+    document.querySelectorAll('.venn-chip').forEach(function(chip) {
+      chip.addEventListener('dragstart', function(e) {
+        const name = chip.getAttribute('data-chip');
+        activeVennChip = name;
+        if (e.dataTransfer) e.dataTransfer.setData('text/plain', name);
+      });
+    });
+
+    function allowDrop(e) { e.preventDefault(); }
+
+    function dropToVenn(e, zone) {
+      e.preventDefault();
+      const name = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || activeVennChip;
+      if (name) {
+        activeVennChip = name;
+        placeInVenn(zone);
+      }
+    }
+
+    function placeInVenn(zone) {
+      if (!activeVennChip) return;
+      Object.keys(appState.vennPlaced).forEach(function(z) {
+        appState.vennPlaced[z] = appState.vennPlaced[z].filter(function(item) { return item !== activeVennChip; });
+      });
+      if (!appState.vennPlaced[zone]) appState.vennPlaced[zone] = [];
+      appState.vennPlaced[zone].push(activeVennChip);
+      activeVennChip = null;
+      document.querySelectorAll('.venn-chip').forEach(function(c) { c.classList.remove('is-picked'); });
+      renderVennPlaced();
+      scheduleSave();
+    }
+
+    function removeVennChip(zone, chipName) {
+      appState.vennPlaced[zone] = (appState.vennPlaced[zone] || []).filter(function(c) { return c !== chipName; });
+      renderVennPlaced();
+      scheduleSave();
+    }
+
+    function clearVennChips() {
+      appState.vennPlaced = { trap: [], para: [], rect: [], rhom: [], sq: [] };
+      renderVennPlaced();
+      scheduleSave();
+    }
+
+    function renderVennPlaced() {
+      ['trap', 'para', 'rect', 'rhom', 'sq'].forEach(function(zone) {
+        const arr = appState.vennPlaced[zone] || [];
+        const box = document.getElementById('venn-chips-' + zone);
+        if (box) {
+          box.innerHTML = arr.map(function(name) {
+            return `<button type="button" class="btn btn-sm btn-tertiary" onclick="removeVennChip('${zone}','${name}')">${name} ×</button>`;
+          }).join('');
+        }
+        const svgTxt = document.getElementById('venn-svg-text-' + zone);
+        if (svgTxt) {
+          svgTxt.textContent = arr.length > 0 ? arr.join('、') : (zone === 'sq' ? '點此' : '點此放置');
+        }
+      });
+    }
+
+    function toggleVennAnswer() {
+      const box = document.getElementById('venn-answer-box');
+      if (box) box.classList.toggle('is-hidden');
+    }
+
+    /* ==========================================================
+       Section 7: Two-Tier Diagnostics & Error Analysis
+       ========================================================== */
+    function selectTier(qNum, layer, val) {
+      appState.tierAnswers[qNum][layer] = val;
+      syncTierUI(qNum);
+      scheduleSave();
+    }
+
+    function syncTierUI(qNum) {
+      const ans = appState.tierAnswers[qNum];
+      if (qNum === 1) {
+        ['yes', 'no'].forEach(function(k) {
+          const b = document.getElementById('t1-a-' + k);
+          if (b) b.classList.toggle('is-chosen', ans.a === k);
+        });
+        ['visual', 'def', 'para'].forEach(function(k) {
+          const b = document.getElementById('t1-b-' + k);
+          if (b) b.classList.toggle('is-chosen', ans.b === k);
+        });
+        const fb = document.getElementById('t1-feedback');
+        if (fb && ans.a && ans.b) {
+          fb.classList.remove('is-hidden');
+          if (ans.a === 'yes' && ans.b === 'def') {
+            fb.classList.remove('is-warn');
+            fb.innerHTML = `<strong>診斷通過（Van Hiele 分析層次精熟）！</strong><br>你掌握了「方向不影響幾何性質」的關鍵，不會被尖尖朝上的外觀騙倒！`;
+          } else {
+            fb.classList.add('is-warn');
+            fb.innerHTML = `<strong>偵測到常見迷思：</strong><br>許多四年級同學會把轉 45° 的正方形誤認成菱形（視覺層次迷思）。其實只要 4 條邊等長且 4 個角都是直角，不管怎麼旋轉都是正方形喔！`;
+          }
+        }
+      } else if (qNum === 2) {
+        ['yes', 'no'].forEach(function(k) {
+          const b = document.getElementById('t2-a-' + k);
+          if (b) b.classList.toggle('is-chosen', ans.a === k);
+        });
+        ['strict', 'incl', 'half'].forEach(function(k) {
+          const b = document.getElementById('t2-b-' + k);
+          if (b) b.classList.toggle('is-chosen', ans.b === k);
+        });
+        const fb = document.getElementById('t2-feedback');
+        if (fb && ans.a && ans.b) {
+          fb.classList.remove('is-hidden');
+          if (ans.a === 'yes' && ans.b === 'incl') {
+            fb.classList.remove('is-warn');
+            fb.innerHTML = `<strong>診斷通過（Van Hiele 第 2 層包含關係達標）！</strong><br>你已經能從「定義條件」出發思考：長方形只要 4 個直角，菱形只要 4 邊等長，正方形全都滿足！`;
+          } else {
+            fb.classList.add('is-warn');
+            fb.innerHTML = `<strong>偵測到常見迷思：</strong><br>在幾何學裡，「長方形」不需要刻意兩邊長兩邊短，只要「4 個角都是直角」就符合；同樣地，菱形只要「4 邊等長」就符合！因此正方形同時屬於這兩個大家族。`;
+          }
+        }
+      }
+    }
+
+    function markErrorRow(rowNum, choice) {
+      appState.errMarks[rowNum] = choice;
+      syncErrorMarksUI();
+      scheduleSave();
+    }
+
+    function syncErrorMarksUI() {
+      [1, 2, 3, 4].forEach(function(r) {
+        const bOk = document.getElementById('err-r' + r + '-ok');
+        const bBad = document.getElementById('err-r' + r + '-bad');
+        if (bOk) bOk.classList.toggle('is-chosen', appState.errMarks[r] === 'ok');
+        if (bBad) bBad.classList.toggle('is-chosen', appState.errMarks[r] === 'bad');
+      });
+    }
+
+    function checkErrorAnalysis() {
+      const key = { 1: 'bad', 2: 'ok', 3: 'bad', 4: 'bad' };
+      let correct = 0;
+      [1, 2, 3, 4].forEach(function(r) {
+        if (appState.errMarks[r] === key[r]) correct++;
+      });
+      const fb = document.getElementById('err-check-feedback');
+      if (!fb) return;
+      fb.classList.remove('is-hidden');
+      fb.classList.toggle('is-warn', correct < 4);
+      fb.innerHTML = `<strong>批改結果：你抓對了 ${correct} / 4 題！</strong><br>
+        • 紀錄 A（有錯）：梯形「只有一組」對邊平行，不是兩組。<br>
+        • 紀錄 B（正確）：平行四邊形確實具有兩組對邊平行且等長的性質。<br>
+        • 紀錄 C（有錯）：菱形只需 4 條邊等長，4 個角不一定是直角（有直角的菱形才叫正方形）。<br>
+        • 紀錄 D（有錯）：直角梯形有 2 個直角，但它不是長方形！長方形必須「4 個角都是直角」。`;
+    }
+
+    /* ==========================================================
+       Section 8: Idea Box
+       ========================================================== */
+    function appendIdea(textareaId, textToAdd) {
+      const ta = document.getElementById(textareaId);
+      if (!ta) return;
+      ta.value = ta.value.trim() ? ta.value.trim() + '\n' + textToAdd : textToAdd;
+      autoGrow(ta);
+      const map = { 'idea-1': 'idea1', 'idea-2': 'idea2', 'idea-3': 'idea3' };
+      handleInputSave(map[textareaId], ta.value);
+    }
+
+    /* ==========================================================
+       Section 9: Quiz & Certificate
+       ========================================================== */
+    const QUIZ_BANK = [
+      {
+        id: 'q1',
+        q: '下列哪一項性質，「不能」用來把不同的四邊形分成兩類？',
+        opts: ['有沒有直角', '頂點的個數是不是 4 個', '是不是兩組對邊互相平行', '四條邊是不是一樣長'],
+        ans: 1,
+        exp: '所有四邊形都有 4 個頂點，所以頂點數無法把四邊形再細分成兩類。'
+      },
+      {
+        id: 'q2',
+        q: '關於「梯形」的描述，哪一個是完全正確的？',
+        opts: ['兩組對邊互相平行', '只有一組對邊互相平行', '四條邊一定一樣長', '一定有兩個直角'],
+        ans: 1,
+        exp: '梯形的關鍵定義就是「只有一組對邊互相平行」。'
+      },
+      {
+        id: 'q3',
+        q: '把一個正方形順時針旋轉 45 度後，這個圖形現在是什麼？',
+        opts: ['菱形，不再是正方形', '平行四邊形，但不是正方形', '依然是正方形', '梯形'],
+        ans: 2,
+        exp: '旋轉不會改變邊長和角度，它依然有 4 個直角和 4 條等長邊，所以還是正方形！'
+      },
+      {
+        id: 'q4',
+        q: '有一個四邊形，4 條邊都一樣長，但四個角都不是直角，它是誰？',
+        opts: ['正方形', '長方形', '梯形', '菱形'],
+        ans: 3,
+        exp: '4 條邊等長且角不是直角，這是典型菱形的特徵。'
+      },
+      {
+        id: 'q5',
+        q: '（家族包含關係）下列哪一句話是正確的？',
+        opts: ['所有的平行四邊形都是長方形', '正方形同時符合長方形與菱形的定義', '梯形也算是一種平行四邊形', '長方形的鄰邊一定一樣長'],
+        ans: 1,
+        exp: '正方形具備 4 個直角（符合長方形）與 4 邊等長（符合菱形），因此同時屬於兩者！'
+      }
+    ];
+
+    const CHALLENGE_EXTRA = {
+      id: 'q6',
+      q: '【挑戰加分題】如果要用「最少條件」向朋友確認一個四邊形是長方形，哪一個說法足夠辨認？',
+      opts: ['只有一組對邊平行', '四條邊等長', '四個角都是直角', '有一對鄰邊互相垂直'],
+      ans: 2,
+      exp: '只要確認四個角都是直角，就足以保證它是長方形（且必定對邊平行與等長）。'
+    };
+
+    function getActiveQuizItems() {
+      return appState.difficulty === 'chal' ? QUIZ_BANK.concat([CHALLENGE_EXTRA]) : QUIZ_BANK;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      const items = getActiveQuizItems();
+      container.innerHTML = items.map(function(item, idx) {
+        const chosen = appState.quizAnswers[item.id];
+        const optsHTML = item.opts.map(function(opt, oIdx) {
+          const isSel = chosen === oIdx ? 'is-chosen' : '';
+          return `<button type="button" class="option-btn ${isSel}" onclick="selectQuizOpt('${item.id}',${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+        }).join('');
+        return `<div class="venn-zone-box">
+          <strong>第 ${idx + 1} 題：${item.q}</strong>
+          <div class="option-list">${optsHTML}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function selectQuizOpt(qid, oIdx) {
+      appState.quizAnswers[qid] = oIdx;
+      renderQuiz();
+      scheduleSave();
+    }
+
+    function submitQuiz() {
+      const nameInp = document.getElementById('student-name');
+      const seatInp = document.getElementById('student-seat');
+      const msgEl = document.getElementById('quiz-validation-msg');
+      const sName = nameInp ? nameInp.value.trim() : '';
+      const sSeat = seatInp ? seatInp.value.trim() : '';
+
+      if (!sName || !sSeat) {
+        if (msgEl) msgEl.textContent = '請先填寫上方的「姓名」與「座號」，才能生成專屬證書喔！';
+        return;
+      }
+
+      const items = getActiveQuizItems();
+      const unanswered = items.filter(function(it) { return appState.quizAnswers[it.id] === undefined; });
+      if (unanswered.length > 0) {
+        if (msgEl) msgEl.textContent = `還有 ${unanswered.length} 題尚未作答，請全部選完再送出！`;
+        return;
+      }
+      if (msgEl) msgEl.textContent = '';
+
+      let correctCount = 0;
+      const expLines = items.map(function(it, idx) {
+        const ok = appState.quizAnswers[it.id] === it.ans;
+        if (ok) correctCount++;
+        return `<li><strong>第 ${idx + 1} 題（${ok ? '答對' : '再加油'}）：</strong>${it.exp}</li>`;
+      }).join('');
+
+      const score = Math.round((correctCount / items.length) * 100);
+      appState.quizSubmitted = true;
+      appState.quizScore = score;
+      appState.studentName = sName;
+      appState.studentSeat = sSeat;
+
+      const resBox = document.getElementById('quiz-result-box');
+      if (resBox) {
+        resBox.classList.remove('is-hidden', 'is-warn');
+        resBox.innerHTML = `<strong>測驗完成！得分：${score} 分（答對 ${correctCount} / ${items.length} 題）</strong><ul>${expLines}</ul>`;
+      }
+
+      showCertificate();
+      scheduleSave();
+    }
+
+    function showCertificate() {
+      const panel = document.getElementById('certificate-panel');
+      if (!panel) return;
+      panel.classList.remove('is-hidden');
+      const diffMap = { basic: '基礎（視覺辨識）', adv: '進階（性質分析）', chal: '挑戰（包含說理）' };
+      const nameOut = document.getElementById('cert-name-out');
+      const metaOut = document.getElementById('cert-meta-out');
+      const badgesOut = document.getElementById('cert-badges-out');
+      if (nameOut) nameOut.textContent = appState.studentName || '幾何小偵探';
+      if (metaOut) metaOut.textContent = `班級座號：${appState.studentSeat || '—'}｜探索等級：${diffMap[appState.difficulty]}｜測驗成績：${appState.quizScore} 分`;
+
+      const badges = ['扣條操作小工匠', '四邊形分類師'];
+      if (appState.tierAnswers[1].b === 'def') badges.push('方向迷思破解者');
+      if (appState.tierAnswers[2].b === 'incl') badges.push('家族包含說理家');
+      if (appState.quizScore >= 80) badges.push('幾何探索金獎');
+      if (badgesOut) {
+        badgesOut.innerHTML = badges.map(function(b) { return `<span class="cert-badge">${b}</span>`; }).join('');
+      }
+    }
+
+    function resetAllData(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再點一次確認重設所有紀錄';
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = 'false';
+            btn.textContent = '重設全部作答紀錄';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重設全部作答紀錄';
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      restoreUIFromState();
+      const resBox = document.getElementById('quiz-result-box');
+      const cert = document.getElementById('certificate-panel');
+      if (resBox) resBox.classList.add('is-hidden');
+      if (cert) cert.classList.add('is-hidden');
+      persistState();
+    }
+
+    /* ==========================================================
+       Progress Strip Updater
+       ========================================================== */
+    function updateProgressStrip() {
+      const checks = {
+        goals: appState.goalsDone.some(Boolean),
+        prior: Boolean(appState.priorQ1.trim() || appState.priorQ2.trim()),
+        lab: true,
+        poe: Boolean(appState.poePredictReason.trim() || appState.poeExplainText.trim()),
+        multi: matchedIds.length > 0,
+        venn: Object.values(appState.vennPlaced).some(function(a) { return a.length > 0; }),
+        diag: Boolean(appState.tierAnswers[1].b || appState.tierAnswers[2].b),
+        idea: Boolean(appState.idea1.trim() || appState.idea2.trim() || appState.idea3.trim()),
+        quiz: appState.quizSubmitted
+      };
+      Object.keys(checks).forEach(function(step) {
+        const el = document.querySelector(`.season-cell[data-step="${step}"]`);
+        if (el) el.classList.toggle('is-done', Boolean(checks[step]));
+      });
+    }
+
+    /* ==========================================================
+       Export Functions (PDF Print, Standalone HTML, Canvas PNG)
+       ========================================================== */
+    function exportPDF() {
+      window.print();
+    }
+
+    function triggerDownloadHelper(filename, content, contentType, encoding) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function' && (contentType === 'text/plain' || contentType === 'image/png')) {
+        window.notebookAppApi.triggerFileDownload({ content: content, contentType: contentType, encoding: encoding, filename: filename });
+        return;
+      }
+      const a = document.createElement('a');
+      if (encoding === 'base64') {
+        a.href = 'data:' + contentType + ';base64,' + content;
+      } else {
+        const blob = new Blob([content], { type: contentType + ';charset=utf-8' });
+        a.href = URL.createObjectURL(blob);
+      }
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function exportHTML() {
+      // Sync textarea values into HTML attributes before serializing
+      document.querySelectorAll('textarea').forEach(function(ta) { ta.textContent = ta.value; });
+      document.querySelectorAll('input[type="text"]').forEach(function(inp) { inp.setAttribute('value', inp.value); });
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '四邊形家族大解密_個人作答紀錄.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function renderWorkbookCanvas(isCertOnly) {
+      const styles = getComputedStyle(document.documentElement);
+      const bg = styles.getPropertyValue('--background').trim() || '#faf6ef';
+      const cardBg = styles.getPropertyValue('--surface-container-low').trim() || '#f0eae0';
+      const ink = styles.getPropertyValue('--on-surface').trim() || '#2a302b';
+      const primary = styles.getPropertyValue('--primary').trim() || '#366948';
+      const leaf = styles.getPropertyValue('--primary-container').trim() || '#d8efe0';
+      const ochre = styles.getPropertyValue('--tertiary').trim() || '#8f5822';
+      const ochreBg = styles.getPropertyValue('--tertiary-container').trim() || '#f2d4a7';
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = isCertOnly ? 760 : 1280;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Decorative border
+      ctx.strokeStyle = ochre;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+      ctx.strokeStyle = primary;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
+
+      // Draw pure geometry emblems at top
+      ctx.fillStyle = leaf;
+      ctx.strokeStyle = primary;
+      ctx.lineWidth = 3;
+      ctx.fillRect(490, 74, 52, 52);
+      ctx.strokeRect(490, 74, 52, 52);
+
+      ctx.fillStyle = ochreBg;
+      ctx.strokeStyle = ochre;
+      ctx.beginPath();
+      ctx.moveTo(585, 74); ctx.lineTo(635, 74); ctx.lineTo(650, 126); ctx.lineTo(570, 126); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = cardBg;
+      ctx.strokeStyle = primary;
+      ctx.beginPath();
+      ctx.moveTo(695, 70); ctx.lineTo(725, 100); ctx.lineTo(695, 130); ctx.lineTo(665, 100); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = ink;
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText('四邊形家族大解密｜學習成就證書', 600, 192);
+
+      ctx.fillStyle = primary;
+      ctx.font = 'bold 34px sans-serif';
+      const sName = appState.studentName || '幾何小偵探';
+      const sSeat = appState.studentSeat || '四年級探索員';
+      ctx.fillText(`頒發給：${sName}（${sSeat}）`, 600, 260);
+
+      ctx.fillStyle = ink;
+      ctx.font = '24px sans-serif';
+      const diffMap = { basic: '基礎（視覺辨識）', adv: '進階（性質分析）', chal: '挑戰（包含說理）' };
+      ctx.fillText(`探索難度：${diffMap[appState.difficulty]}  ｜  精熟測驗分數：${appState.quizScore} 分`, 600, 315);
+
+      // Summary box
+      ctx.fillStyle = cardBg;
+      ctx.fillRect(100, 360, 1000, isCertOnly ? 260 : 810);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = ink;
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('學習重點檢核與個人紀錄摘錄：', 136, 412);
+
+      ctx.font = '20px sans-serif';
+      const lines = [
+        `• 先備思考（封閉與頂點）：${(appState.priorQ1 || '尚未填寫').slice(0, 44)}`,
+        `• POE 觀察解釋：${(appState.poeExplainText || '尚未填寫').slice(0, 44)}`,
+        `• 文氏圖交集區發現：${(appState.vennNoteSq || '尚未填寫').slice(0, 44)}`,
+        `• Idea Box 靈感筆記：${(appState.idea1 || appState.idea2 || '尚未填寫').slice(0, 44)}`
+      ];
+      if (!isCertOnly) {
+        lines.push(`• 錯題急診室批改：紀錄A(${appState.errMarks[1] || '未標'}) / B(${appState.errMarks[2] || '未標'}) / C(${appState.errMarks[3] || '未標'}) / D(${appState.errMarks[4] || '未標'})`);
+        lines.push(`• 目標達成數：${appState.goalsDone.filter(Boolean).length} / 4 項`);
+      }
+      lines.forEach(function(ln, idx) {
+        ctx.fillText(ln, 136, 462 + idx * 46);
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = ochre;
+      ctx.font = 'bold 20px sans-serif';
+      const today = new Date().toISOString().slice(0, 10);
+      ctx.fillText(`國小四年級數學｜Van Hiele 幾何探索紀念  ${today}`, 600, canvas.height - 70);
+
+      const dataUrl = typeof canvas.toDataURL === 'function' ? canvas.toDataURL('image/png') : '';
+      if (!dataUrl || dataUrl.indexOf(',') === -1) return '';
+      return dataUrl.split(',')[1];
+    }
+
+    function exportSummaryPNG() {
+      const base64 = renderWorkbookCanvas(false);
+      if (base64) triggerDownloadHelper('四邊形家族大解密_學習紀錄.png', base64, 'image/png', 'base64');
+    }
+
+    function downloadCertificatePNG() {
+      const base64 = renderWorkbookCanvas(true);
+      if (base64) triggerDownloadHelper('四邊形家族大解密_榮譽證書.png', base64, 'image/png', 'base64');
+    }
+
+    /* ==========================================================
+       Restore & Startup Initialization
+       ========================================================== */
+    function restoreUIFromState() {
+      setFontScale(appState.fontScale || 'md');
+      document.documentElement.classList.toggle('is-high-contrast', Boolean(appState.highContrast));
+      const cBtn = document.getElementById('btn-contrast');
+      if (cBtn) cBtn.classList.toggle('is-active', Boolean(appState.highContrast));
+
+      const rEl = document.getElementById('reading-ruler');
+      const rBtn = document.getElementById('btn-ruler');
+      if (rEl) rEl.classList.toggle('is-on', Boolean(appState.rulerOn));
+      if (rBtn) rBtn.classList.toggle('is-active', Boolean(appState.rulerOn));
+
+      setDifficulty(appState.difficulty || 'basic');
+      syncGoalsUI();
+
+      const textBindings = [
+        ['prior-q1', 'priorQ1'], ['prior-q2', 'priorQ2'],
+        ['poe-p-reason', 'poePredictReason'], ['poe-e-text', 'poeExplainText'],
+        ['venn-note-trap', 'vennNoteTrap'], ['venn-note-para', 'vennNotePara'], ['venn-note-sq', 'vennNoteSq'],
+        ['err-note-1', 'errNote1'], ['err-note-2', 'errNote2'], ['err-note-3', 'errNote3'], ['err-note-4', 'errNote4'],
+        ['idea-1', 'idea1'], ['idea-2', 'idea2'], ['idea-3', 'idea3'],
+        ['student-name', 'studentName'], ['student-seat', 'studentSeat']
+      ];
+      textBindings.forEach(function(pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.value = appState[pair[1]] || '';
+      });
+
+      switchPoeCase(appState.poeCase || 'rot');
+      if (appState.poePredictChoice) choosePoePredict(appState.poePredictChoice);
+      renderVennPlaced();
+      syncTierUI(1);
+      syncTierUI(2);
+      syncErrorMarksUI();
+      renderQuiz();
+      if (appState.quizSubmitted) showCertificate();
+      autoGrowAll();
+      updateProgressStrip();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+          }
+        }
+      } catch (e) {
+        /* fallback to default state */
+      }
+
+      loadStripPreset('square');
+      renderCoordPlane();
+      selectShapeRep('trapezoid');
+      initMatchGame();
+      restoreUIFromState();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
